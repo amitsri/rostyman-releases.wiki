@@ -1,6 +1,6 @@
 # Scripting
 
-RostyMan supports pre-request and post-response scripts using JavaScript. Scripts use the `rm.*` API (similar to Postman's `pm.*`).
+Rostyman supports pre-request and post-response scripts using JavaScript. Scripts use the `rm.*` API (similar to Postman's `pm.*`).
 
 ## Script Types
 
@@ -106,3 +106,13 @@ Variables set in scripts persist to the database immediately:
 - `rm.globals.set()` → updates global variables
 
 Changes are reflected in the UI Variables panel instantly.
+
+## AI-Assisted Scripting
+
+The [AI Assistant](AI-Assistant) can help you write and debug scripts:
+
+1. Open the AI panel (`Ctrl+Alt+P`)
+2. Click **Tests** quick action — the AI generates `rm.test()` scripts from your current response
+3. Code blocks in the AI response have an **"Apply as Test Script"** button — click to insert directly
+4. Ask the AI to explain, fix, or improve your scripts in natural language
+5. The AI understands Rostyman's `rm.*` API and generates compatible code

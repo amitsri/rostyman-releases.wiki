@@ -38,11 +38,28 @@ GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS
 - **Settings** — Per-request timeout, SSL, redirect settings
 
 ### Response Viewer
-- **Body** — Pretty (Monaco editor with folding), Raw, Preview
+- **Body** — Pretty (Monaco editor with folding), Raw, Preview, **Table** (for JSON arrays — sortable columns, type-colored cells)
 - **Headers** — Response + request headers with info tooltips
 - **Tests** — Test results from post-response scripts
 - **Code** — Response code snippets
 - **Cookies** — Response cookies
+
+### Response Status Bar
+- **Status code** — hover for explanation (e.g., "401 — Authentication required")
+- **Response time** — hover for timing waterfall (DNS, TCP, TLS, TTFB, Download breakdown with colored bars)
+- **Size** — hover for breakdown (response headers + body, request headers + body)
+
+### History (per-request)
+- View past responses for the current request
+- Click an entry to see its response (does not change your current request)
+- **Run** button opens a new tab with the full historical request + response
+- **Compare** mode — select two entries to diff their response bodies
+- **Filter** by status code (2xx/3xx/4xx/5xx/error)
+- **Sparklines** — visual trends for status codes and response times
+- **Schema change detection** — alerts when JSON structure changes between runs
+- **Pin** important entries to the top
+- **Export** as CSV
+- **Delete** individual entries
 
 ## Request Types
 - **HTTP** — standard API requests

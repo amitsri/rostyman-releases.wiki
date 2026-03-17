@@ -1,6 +1,6 @@
-# RostyMan Documentation
+# Rostyman Documentation
 
-**RostyMan** is a local-first, privacy-focused desktop API client. A powerful alternative to Postman that runs entirely on your machine with no account required.
+**Rostyman** is a local-first, privacy-focused desktop API client. A powerful alternative to Postman that runs entirely on your machine with no account required.
 
 ## Quick Start
 
@@ -15,11 +15,13 @@
 - [Environments & Variables](Environments-and-Variables)
 - [Authentication](Authentication)
 - [Scripting](Scripting)
+- [AI Assistant](AI-Assistant)
 - [Mock Server](Mock-Server)
 - [gRPC Support](gRPC)
 - [GraphQL Support](GraphQL)
 - [WebSocket Support](WebSocket)
 - [Themes & Appearance](Themes)
+- [Git Sync](Git-Sync)
 - [Data Management](Data-Management)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 
@@ -32,18 +34,17 @@
 | gRPC | Full support (Unary, Server/Client/Bidi streaming) |
 | WebSocket | Full support |
 
-## What's New in v0.1.0-beta.2
+## What's New in v0.1.0-beta.3
 
-- 20 built-in themes (RostyMan Dark/Light + VS Code themes)
-- Customizable UI and editor fonts
-- Vault encryption (AES-256-GCM)
-- Variables panel in right sidebar
-- Postman-style variable hover popups
-- Scripts Snippets + Beautify
-- Mock server with variables, environments, and LAN access
-- Status code explanations and size breakdown popups
-- All 14 beta.1 issues fixed
-- i18n foundation (18 languages, coming soon)
+- **AI Assistant overhauled** — multi-turn chat, vault-secured API keys, model catalog with pricing, 7 quick actions, action buttons on code blocks, cURL auto-import
+- **Git Sync hardened** — friendly error messages, merge conflict detection, diff viewer, credential handling
+- **Response time waterfall** — hover for DNS/TCP/TLS/TTFB/Download breakdown
+- **JSON table view** — sortable table for JSON array responses
+- **Complete history** — full request (params, auth, scripts) + response saved and restorable
+- **History analytics** — schema change detection, status/time sparklines, filter, export CSV, pin
+- **24% faster startup** — lazy-loaded components and Electron modules
+- **6 new keyboard shortcuts** including Ctrl+Alt+P for AI panel
+- 18 languages (i18n foundation ready)
 
 ## Support
 

@@ -2,9 +2,9 @@
 
 ## 20 Built-in Themes
 
-### RostyMan (Signature)
-- **RostyMan Light** (default) — warm cream with copper accents
-- **RostyMan Dark** — warm charcoal with amber accents
+### Rostyman (Signature)
+- **Rostyman Light** (default) — warm cream with copper accents
+- **Rostyman Dark** — warm charcoal with amber accents
 
 ### Light Themes
 Light, GitHub Light, Solarized Light
