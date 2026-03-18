@@ -64,5 +64,12 @@ GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS
 ## Request Types
 - **HTTP** — standard API requests
 - **GraphQL** — query editor with schema introspection
-- **gRPC** — proto file import, unary + streaming
+- **gRPC** — proto file import, unary + streaming, auth, scripts, settings
 - **WebSocket** — real-time bidirectional communication
+- **Socket.IO** — event-driven real-time communication ([details](Socket-IO))
+- **MQTT** — lightweight publish-subscribe messaging ([details](MQTT))
+
+## Sidebar Features
+- **Status dots** — colored dot next to each request showing last response status (hover for details like "Last response: 200 OK")
+- **Bulk operations** — right-click collection → "Select Multiple" → checkboxes appear, bulk delete or copy cURL
+- **Templates** — right-click request → "Save as Template", then access from + menu → Saved Templates

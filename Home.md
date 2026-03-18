@@ -20,6 +20,8 @@
 - [gRPC Support](gRPC)
 - [GraphQL Support](GraphQL)
 - [WebSocket Support](WebSocket)
+- [Socket.IO Support](Socket-IO)
+- [MQTT Support](MQTT)
 - [Themes & Appearance](Themes)
 - [Git Sync](Git-Sync)
 - [Data Management](Data-Management)
@@ -31,8 +33,10 @@
 |----------|--------|
 | HTTP/HTTPS | Full support |
 | GraphQL | Full support |
-| gRPC | Full support (Unary, Server/Client/Bidi streaming) |
+| gRPC | Full support (Unary, Server/Client/Bidi streaming, Auth, Scripts) |
 | WebSocket | Full support |
+| Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
+| MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
 ## What's New in v0.1.0-beta.3
 
@@ -42,8 +46,14 @@
 - **JSON table view** — sortable table for JSON array responses
 - **Complete history** — full request (params, auth, scripts) + response saved and restorable
 - **History analytics** — schema change detection, status/time sparklines, filter, export CSV, pin
+- **Socket.IO support** — connect, emit events, auto-capture, auth/query config
+- **MQTT support** — publish/subscribe, QoS levels, retain flag, broker auth
+- **gRPC redesign** — Auth (Bearer/Basic/API Key), Scripts, Settings tabs
+- **Bulk operations** — multi-select requests in sidebar, bulk delete/copy cURL
+- **Request templates** — save as template, open from + menu with full pre-fill
+- **URL autocomplete** — suggests from collection + history
+- **Status dots** — colored dot on sidebar requests showing last response
 - **24% faster startup** — lazy-loaded components and Electron modules
-- **6 new keyboard shortcuts** including Ctrl+Alt+P for AI panel
 - 18 languages (i18n foundation ready)
 
 ## Support
