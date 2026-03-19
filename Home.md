@@ -38,23 +38,14 @@
 | Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
 | MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
-## What's New in v0.1.0-beta.3
+## What's New in v0.1.0-beta.6
 
-- **AI Assistant overhauled** — multi-turn chat, vault-secured API keys, model catalog with pricing, 7 quick actions, action buttons on code blocks, cURL auto-import
-- **Git Sync hardened** — friendly error messages, merge conflict detection, diff viewer, credential handling
-- **Response time waterfall** — hover for DNS/TCP/TLS/TTFB/Download breakdown
-- **JSON table view** — sortable table for JSON array responses
-- **Complete history** — full request (params, auth, scripts) + response saved and restorable
-- **History analytics** — schema change detection, status/time sparklines, filter, export CSV, pin
-- **Socket.IO support** — connect, emit events, auto-capture, auth/query config
-- **MQTT support** — publish/subscribe, QoS levels, retain flag, broker auth
-- **gRPC redesign** — Auth (Bearer/Basic/API Key), Scripts, Settings tabs
-- **Bulk operations** — multi-select requests in sidebar, bulk delete/copy cURL
-- **Request templates** — save as template, open from + menu with full pre-fill
-- **URL autocomplete** — suggests from collection + history
-- **Status dots** — colored dot on sidebar requests showing last response
-- **24% faster startup** — lazy-loaded components and Electron modules
-- 18 languages (i18n foundation ready)
+- **Folder-level settings** — click any folder to open its dedicated settings tab with Authorization and Scripts
+- **Auth inheritance** — requests inherit auth from parent folder chain up to collection. Set auth once, all child requests inherit it
+- **Script execution chain** — scripts run in order: Collection → Folder → Request → SEND → Request → Folder → Collection
+- **18 languages fully translated** — 1,138 strings in each of 18 languages including English, Hindi, Chinese, Japanese, Korean, Spanish, French, German, Portuguese, Russian, Arabic, Bengali, Tamil, Telugu, Kannada, Marathi, Malayalam, Gujarati
+- **Sub-tab state retention** — tabs remember which sub-tab you were on when switching away and back
+- **UI improvements** — Send arrow icon for HTTP tabs, folder icon in tab bar
 
 ## Support
 

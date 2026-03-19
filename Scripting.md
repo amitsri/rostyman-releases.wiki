@@ -87,6 +87,28 @@ rm.expect(value).not.to.equal(expected)
 rm.expect(value).not.to.include(substring)
 ```
 
+## Script Execution Order
+
+When a request is inside folders and a collection, scripts execute in this order:
+
+1. **Collection** pre-request script
+2. **Root folder** pre-request script
+3. **Sub-folder** pre-request scripts (outermost → innermost)
+4. **Request** pre-request script
+5. ← **Request is sent** →
+6. **Request** post-response script
+7. **Sub-folder** post-response scripts (innermost → outermost)
+8. **Root folder** post-response script
+9. **Collection** post-response script
+
+Variables set by `rm.environment.set()`, `rm.collectionVariables.set()`, or `rm.globals.set()` in earlier scripts are available in later scripts in the chain.
+
+### Where to Add Scripts
+
+- **Collection scripts** — click collection name in sidebar → Scripts tab
+- **Folder scripts** — click folder name in sidebar → Scripts tab
+- **Request scripts** — in the request builder → Scripts tab (Pre-request / Post-response)
+
 ## Snippets
 
 Click **Snippets** at the bottom of the Scripts tab for categorized code templates:
