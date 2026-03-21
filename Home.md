@@ -16,6 +16,11 @@
 - [Authentication](Authentication)
 - [Scripting](Scripting)
 - [AI Assistant](AI-Assistant)
+- [Visual Workflow Editor](Visual-Workflow-Editor)
+- [Flow Tracer](Flow-Tracer)
+- [Scheduler](Scheduler)
+- [CLI Runner (rosty-cli)](CLI-Runner)
+- [Language Manager](Language-Manager)
 - [Mock Server](Mock-Server)
 - [gRPC Support](gRPC)
 - [GraphQL Support](GraphQL)
@@ -38,14 +43,15 @@
 | Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
 | MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
-## What's New in v0.1.0-beta.6
+## What's New in v0.1.0-beta.7
 
-- **Folder-level settings** — click any folder to open its dedicated settings tab with Authorization and Scripts
-- **Auth inheritance** — requests inherit auth from parent folder chain up to collection. Set auth once, all child requests inherit it
-- **Script execution chain** — scripts run in order: Collection → Folder → Request → SEND → Request → Folder → Collection
-- **18 languages fully translated** — 1,138 strings in each of 18 languages including English, Hindi, Chinese, Japanese, Korean, Spanish, French, German, Portuguese, Russian, Arabic, Bengali, Tamil, Telugu, Kannada, Marathi, Malayalam, Gujarati
-- **Sub-tab state retention** — tabs remember which sub-tab you were on when switching away and back
-- **UI improvements** — Send arrow icon for HTTP tabs, folder icon in tab bar
+- **Language Manager** — create, import, and export custom language packs with a built-in translation editor
+- **New request dialog** — visual grid of all 13 request types with colored icons, descriptions, and pinnable favorites
+- **Sidebar labels** — icons now show text labels below them for easier navigation
+- **Auth inheritance visibility** — "Inherit from Parent" now shows the actual inherited values with secrets masked
+- **Language picker** — international languages first, Indian languages in a collapsible section
+- **Localization fixes** — all tab titles, toast messages, and Cookies section properly translated
+- **Tray icon** — crisp at all DPI levels on Windows, Retina on macOS, and standard on Linux
 
 ## Support
 
