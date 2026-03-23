@@ -16,6 +16,14 @@
 - [Authentication](Authentication)
 - [Scripting](Scripting)
 - [AI Assistant](AI-Assistant)
+<<<<<<< HEAD
+=======
+- [Visual Workflow Editor](Visual-Workflow-Editor)
+- [Flow Tracer](Flow-Tracer)
+- [Scheduler](Scheduler)
+- [CLI Runner (rosty-cli)](CLI-Runner)
+- [Language Manager](Language-Manager)
+>>>>>>> b2994cc02ed59c06ab3dd7eb299c3fe7dcef37f1
 - [Mock Server](Mock-Server)
 - [gRPC Support](gRPC)
 - [GraphQL Support](GraphQL)

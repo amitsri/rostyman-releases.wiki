@@ -1,6 +1,6 @@
 # Scripting
 
-RostyMan supports pre-request and post-response scripts using JavaScript. Scripts use the `rm.*` API (similar to Postman's `pm.*`).
+Rostyman supports pre-request and post-response scripts using JavaScript. Scripts use the `rm.*` API (similar to Postman's `pm.*`).
 
 ## Script Types
 
@@ -87,6 +87,28 @@ rm.expect(value).not.to.equal(expected)
 rm.expect(value).not.to.include(substring)
 ```
 
+## Script Execution Order
+
+When a request is inside folders and a collection, scripts execute in this order:
+
+1. **Collection** pre-request script
+2. **Root folder** pre-request script
+3. **Sub-folder** pre-request scripts (outermost → innermost)
+4. **Request** pre-request script
+5. ← **Request is sent** →
+6. **Request** post-response script
+7. **Sub-folder** post-response scripts (innermost → outermost)
+8. **Root folder** post-response script
+9. **Collection** post-response script
+
+Variables set by `rm.environment.set()`, `rm.collectionVariables.set()`, or `rm.globals.set()` in earlier scripts are available in later scripts in the chain.
+
+### Where to Add Scripts
+
+- **Collection scripts** — click collection name in sidebar → Scripts tab
+- **Folder scripts** — click folder name in sidebar → Scripts tab
+- **Request scripts** — in the request builder → Scripts tab (Pre-request / Post-response)
+
 ## Snippets
 
 Click **Snippets** at the bottom of the Scripts tab for categorized code templates:
@@ -106,3 +128,13 @@ Variables set in scripts persist to the database immediately:
 - `rm.globals.set()` → updates global variables
 
 Changes are reflected in the UI Variables panel instantly.
+
+## AI-Assisted Scripting
+
+The [AI Assistant](AI-Assistant) can help you write and debug scripts:
+
+1. Open the AI panel (`Ctrl+Alt+P`)
+2. Click **Tests** quick action — the AI generates `rm.test()` scripts from your current response
+3. Code blocks in the AI response have an **"Apply as Test Script"** button — click to insert directly
+4. Ask the AI to explain, fix, or improve your scripts in natural language
+5. The AI understands Rostyman's `rm.*` API and generates compatible code
