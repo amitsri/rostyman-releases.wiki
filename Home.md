@@ -1,6 +1,6 @@
-# RostyMan Documentation
+# Rostyman Documentation
 
-**RostyMan** is a local-first, privacy-focused desktop API client. A powerful alternative to Postman that runs entirely on your machine with no account required.
+**Rostyman** is a local-first, privacy-focused desktop API client. A powerful alternative to Postman that runs entirely on your machine with no account required.
 
 ## Quick Start
 
@@ -15,11 +15,15 @@
 - [Environments & Variables](Environments-and-Variables)
 - [Authentication](Authentication)
 - [Scripting](Scripting)
+- [AI Assistant](AI-Assistant)
 - [Mock Server](Mock-Server)
 - [gRPC Support](gRPC)
 - [GraphQL Support](GraphQL)
 - [WebSocket Support](WebSocket)
+- [Socket.IO Support](Socket-IO)
+- [MQTT Support](MQTT)
 - [Themes & Appearance](Themes)
+- [Git Sync](Git-Sync)
 - [Data Management](Data-Management)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 
@@ -29,21 +33,19 @@
 |----------|--------|
 | HTTP/HTTPS | Full support |
 | GraphQL | Full support |
-| gRPC | Full support (Unary, Server/Client/Bidi streaming) |
+| gRPC | Full support (Unary, Server/Client/Bidi streaming, Auth, Scripts) |
 | WebSocket | Full support |
+| Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
+| MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
-## What's New in v0.1.0-beta.2
+## What's New in v0.1.0-beta.8
 
-- 20 built-in themes (RostyMan Dark/Light + VS Code themes)
-- Customizable UI and editor fonts
-- Vault encryption (AES-256-GCM)
-- Variables panel in right sidebar
-- Postman-style variable hover popups
-- Scripts Snippets + Beautify
-- Mock server with variables, environments, and LAN access
-- Status code explanations and size breakdown popups
-- All 14 beta.1 issues fixed
-- i18n foundation (18 languages, coming soon)
+- **Set as Variable** — right-click response text to save it as an environment, collection, or global variable
+- **Import Source Sync** — collections and environments remember their source file. Re-sync anytime with one click
+- **Variable Autocomplete in Auth** — typing `{{` in collection or folder auth fields now shows variable suggestions
+- **Resolved Code Snippets** — cURL and all code snippets show actual values with full auth headers
+- **Environment Sync** — changes in sidebar and collection tab stay in sync everywhere
+- **Bug Fixes** — inherited auth now works correctly, undo-deleted environments reappear immediately
 
 ## Support
 
