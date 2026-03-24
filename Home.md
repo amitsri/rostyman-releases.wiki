@@ -43,14 +43,11 @@
 | Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
 | MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
-## What's New in v0.1.0-beta.8
+## What's New in v0.1.0-beta.8.1
 
-- **Set as Variable** — right-click response text to save it as an environment, collection, or global variable
-- **Import Source Sync** — collections and environments remember their source file. Re-sync anytime with one click
-- **Variable Autocomplete in Auth** — typing `{{` in collection or folder auth fields now shows variable suggestions
-- **Resolved Code Snippets** — cURL and all code snippets show actual values with full auth headers
-- **Environment Sync** — changes in sidebar and collection tab stay in sync everywhere
-- **Bug Fixes** — inherited auth now works correctly, undo-deleted environments reappear immediately
+- **Pre-request script variables in auth** — `rm.variables.set()` in pre-request scripts now properly sets tokens used by Bearer and other auth types
+
+See [beta.8 release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.8) for Set as Variable, Import Source Sync, and auth inheritance fixes.
 
 ## Support
 
