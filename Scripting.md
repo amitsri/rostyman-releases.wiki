@@ -25,8 +25,10 @@ rm.collectionVariables.set("key", "value")
 rm.globals.get("key")
 rm.globals.set("key", "value")
 
-// Any variable (reads from env → collection → globals)
+// Any variable (reads from local → env → collection → globals)
 rm.variables.get("key")
+rm.variables.set("key", "value")  // request-scoped, not persisted to DB
+rm.variables.has("key")
 ```
 
 ### Request (Pre-request only)
