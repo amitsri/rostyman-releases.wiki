@@ -43,25 +43,32 @@
 | Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
 | MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
-## What's New in v0.1.0-beta.9
+## What's New in v0.1.0-beta.10
+
+### SSE Event Viewer (Postman-style)
+- Connected/Disconnected status lines, timestamps, newest-first ordering
+- Monaco editor for expanded detail with theme-matched syntax highlighting
+- Toolbar with JSON/Text toggle, copy, search in expanded view
+
+### Sidebar Tab Synchronization
+- Sidebar panel and highlighted item automatically follow the active tab
+- Auto-expand folders, scroll into view, and session restore on app startup
+
+### Scheduler Improvements
+- Variable resolution from globals, collection vars, and environment vars
+- Environment picker, searchable tree picker, Console integration
+- 4xx/5xx responses properly marked as failures
+
+### UI State Persistence
+- Window position/size/maximized, right panel, console, settings sub-tab all restored on restart
 
 ### Bug Fixes
-- **#10 URL/Params Sync** — URL bar and Params tab stay in sync bidirectionally
-- **#9 Context Menu** — Right-click URL bar for Cut, Copy, Paste, Set as Variable, Encode/Decode
-- **#8 Response Lag** — Memoized JSON parsing eliminates rendering lag
+- **#11** Run folder now picks correct subfolder
+- **#12** Middle-click to close tabs
+- Theme border fixes (Solarized Dark/Light, Nord, Night Owl)
+- Response body performance optimizations
 
-### New Features
-- **Network Info** — Globe icon shows HTTP version, TLS, certificate details
-- **Response History** — Clock icon shows last 10 responses with timestamps
-- **Generate Tests** — One-click test generation from the Tests tab
-- **Resolved Auth** — Inherited auth shows resolved values, not raw variables
-- **Hoverable Popups** — Status/size/network popups stay open on mouse-over
-
-### Performance
-- **Connection Pooling** — Keep-alive HTTP agents reuse TCP/TLS connections
-- **Optimized Rendering** — Memoized size calculations and search matching
-
-See [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.9).
+See [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.10).
 
 ## Support
 
