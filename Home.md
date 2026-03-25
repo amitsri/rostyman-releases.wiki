@@ -43,11 +43,25 @@
 | Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
 | MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
-## What's New in v0.1.0-beta.8.1
+## What's New in v0.1.0-beta.9
 
-- **Pre-request script variables in auth** — `rm.variables.set()` in pre-request scripts now properly sets tokens used by Bearer and other auth types
+### Bug Fixes
+- **#10 URL/Params Sync** — URL bar and Params tab stay in sync bidirectionally
+- **#9 Context Menu** — Right-click URL bar for Cut, Copy, Paste, Set as Variable, Encode/Decode
+- **#8 Response Lag** — Memoized JSON parsing eliminates rendering lag
 
-See [beta.8 release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.8) for Set as Variable, Import Source Sync, and auth inheritance fixes.
+### New Features
+- **Network Info** — Globe icon shows HTTP version, TLS, certificate details
+- **Response History** — Clock icon shows last 10 responses with timestamps
+- **Generate Tests** — One-click test generation from the Tests tab
+- **Resolved Auth** — Inherited auth shows resolved values, not raw variables
+- **Hoverable Popups** — Status/size/network popups stay open on mouse-over
+
+### Performance
+- **Connection Pooling** — Keep-alive HTTP agents reuse TCP/TLS connections
+- **Optimized Rendering** — Memoized size calculations and search matching
+
+See [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.9).
 
 ## Support
 
