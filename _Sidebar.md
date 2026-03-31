@@ -24,6 +24,10 @@
 - [CLI Runner (rosty-cli)](CLI-Runner)
 - [Mock Server](Mock-Server)
 
+**MCP (AI Integration)**
+- [MCP Server](MCP-Server)
+- [MCP Client](MCP-Client)
+
 **Tools**
 - [AI Assistant](AI-Assistant)
 - [Language Manager](Language-Manager)

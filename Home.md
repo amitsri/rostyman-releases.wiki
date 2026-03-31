@@ -27,6 +27,8 @@
 - [WebSocket Support](WebSocket)
 - [Socket.IO Support](Socket-IO)
 - [MQTT Support](MQTT)
+- [MCP Server](MCP-Server)
+- [MCP Client](MCP-Client)
 - [Themes & Appearance](Themes)
 - [Git Sync](Git-Sync)
 - [Data Management](Data-Management)
