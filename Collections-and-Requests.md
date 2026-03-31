@@ -20,6 +20,35 @@ Collections organize your API requests into groups. Each collection can have:
 - **Favourite**: Right-click > Favourite (starred collections sorted to top)
 - **Import**: Supports Postman, Insomnia, Hoppscotch, Thunder Client, Bruno, OpenAPI, cURL, HAR formats
 
+### Drag and Drop Import
+
+You can import collections by dragging files directly into the Rostyman window:
+
+1. Drag a `.json`, `.yaml`, `.rostyman`, or other supported file from your file manager
+2. Drop it anywhere in the Rostyman window
+3. The collection is imported automatically with format auto-detection
+
+### Share to Cloud
+
+Share a collection with teammates using cloud storage:
+
+1. Right-click a collection in the sidebar
+2. Select **Share to Cloud**
+3. Choose your connected provider (Google Drive or Dropbox)
+4. A shareable link is generated — copy and send it to your teammate
+
+See [Cloud Storage](Cloud-Storage) for setup and details.
+
+### Source Watching
+
+When a collection was imported from a file or URL, Rostyman watches the source for changes:
+
+- A notification appears when the source has been updated
+- Click **Sync Now** to pull in the latest version
+- Configure the check interval in **Settings > Import**
+
+See [Source Watching](Source-Watching) for details.
+
 ## Folders
 
 Folders organize requests within a collection. Click a folder name in the sidebar to open its settings tab.

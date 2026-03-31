@@ -29,4 +29,7 @@
 - [Language Manager](Language-Manager)
 - [Themes & Appearance](Themes)
 - [Git Sync](Git-Sync)
+- [Cloud Storage](Cloud-Storage)
+- [Notifications](Notifications)
+- [Source Watching](Source-Watching)
 - [Data Management](Data-Management)

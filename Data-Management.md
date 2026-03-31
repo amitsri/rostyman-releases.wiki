@@ -20,7 +20,7 @@ The app will restart after changing the location. If the custom drive is disconn
 ### Backup
 **Settings > Data > Create Backup**
 
-Exports your entire database (collections, environments, settings, history, themes, vault secrets) to a single `.db` file.
+Exports your entire database (collections, environments, settings, history, themes, vault secrets) to a single `.db` file. The backup also includes your UI state — such as open tabs, panel sizes, and sidebar selection — so everything is restored exactly as you left it.
 
 ### Restore
 **Settings > Data > Restore Backup**
@@ -31,6 +31,24 @@ Select a previously saved backup file. The app validates it's a valid database, 
 **Settings > Data > Reset App**
 
 Permanently deletes all data and restores the app to its first-run state. Requires typing "RESET" to confirm.
+
+### Reset Settings
+**Settings > Data > Reset Settings**
+
+Resets all preferences (appearance, editor options, import settings, etc.) back to their defaults without deleting your collections, requests, or other data. Useful if you've customized something and want to start fresh with just the settings.
+
+## Settings Persistence
+
+Your settings and preferences are saved automatically and persist across app restarts. This includes:
+
+- Theme and appearance choices
+- Editor preferences (font size, word wrap, minimap)
+- Panel sizes and positions
+- Sidebar state (expanded/collapsed, selected tab)
+- Last active tabs and their sub-tab selections
+- Import/export preferences
+
+When you restore a backup, all of these settings are restored as well.
 
 ## Trash
 
