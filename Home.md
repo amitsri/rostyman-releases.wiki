@@ -43,32 +43,41 @@
 | Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
 | MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
 
-## What's New in v0.1.0-beta.10
+## What's New in v0.1.0-beta.11
 
-### SSE Event Viewer (Postman-style)
-- Connected/Disconnected status lines, timestamps, newest-first ordering
-- Monaco editor for expanded detail with theme-matched syntax highlighting
-- Toolbar with JSON/Text toggle, copy, search in expanded view
+### Share to Cloud
+- Connect Google Drive or Dropbox in Settings, right-click a collection, and share it to the cloud
+- Your teammate imports the shared link — the collection stays in sync automatically
 
-### Sidebar Tab Synchronization
-- Sidebar panel and highlighted item automatically follow the active tab
-- Auto-expand folders, scroll into view, and session restore on app startup
+### Drag & Drop Import
+- Drop any supported file onto the app window to import it instantly
+- Auto-detects the format — Postman, Insomnia, OpenAPI, HAR, Bruno, Thunder Client, Hoppscotch, cURL, or Rostyman
 
-### Scheduler Improvements
-- Variable resolution from globals, collection vars, and environment vars
-- Environment picker, searchable tree picker, Console integration
-- 4xx/5xx responses properly marked as failures
+### Source Watching & URL Sync
+- Rostyman watches linked files and URLs for changes and notifies you when something is updated
+- One click to sync the latest version — configure the check interval in Settings
 
-### UI State Persistence
-- Window position/size/maximized, right panel, console, settings sub-tab all restored on restart
+### .rostyman File Association
+- Double-click any `.rostyman` file to open it directly in Rostyman (Windows, macOS, Linux)
 
-### Bug Fixes
-- **#11** Run folder now picks correct subfolder
-- **#12** Middle-click to close tabs
-- Theme border fixes (Solarized Dark/Light, Nord, Night Owl)
-- Response body performance optimizations
+### Redesigned Right Panel
+- VS Code-style vertical tabs on the right edge — pin to keep panels open, unpin to auto-hide
+- Panels: Variables, AI Assistant, Git Sync, and Notifications
 
-See [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.10).
+### Notifications Center
+- All notifications in one searchable panel — dismiss, clear all, or sync directly
+- Native OS notifications when the app is in the background
+
+### Other
+- Reset Settings option — reset preferences without losing data
+- Fully translated interface (1533 keys across 18 languages)
+- Help menu links to rostyman.com and Wiki
+
+See [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.11).
+
+## Documentation Site
+
+Visit [rostyman.com](https://rostyman.com) for comprehensive documentation, screenshots, and demo collections.
 
 ## Support
 
