@@ -18,9 +18,20 @@ Download the latest release for your platform from the [Releases page](https://g
 4. Now open Rostyman from Applications normally
 
 ### Linux
+
+Two options are available:
+
+**Option 1: AppImage (recommended — auto-updates)**
 1. Download `Rostyman-x.x.x.AppImage`
 2. Make it executable: `chmod +x Rostyman-x.x.x.AppImage`
 3. Run it: `./Rostyman-x.x.x.AppImage`
+
+**Option 2: .deb package (Debian/Ubuntu)**
+1. Download `rostyman_x.x.x_amd64.deb`
+2. Install: `sudo dpkg -i rostyman_x.x.x_amd64.deb`
+3. Launch from your application menu or run `rostyman`
+
+> **Note:** AppImage supports automatic updates. The .deb package requires manual download and reinstall for updates.
 
 ## First Launch
 
@@ -104,3 +115,12 @@ When you close Rostyman, it minimizes to the system tray instead of quitting. Cl
 ## Auto-Updates
 
 Rostyman checks for updates automatically. When a new version is available, it downloads in the background and you'll receive a system notification. Install on next restart or check manually via Help > Check for Updates.
+
+### Auto-Update by Platform
+
+| Platform | Auto-update |
+|---|---|
+| Windows (.exe) | Yes |
+| macOS (.dmg) | Yes |
+| Linux AppImage | Yes |
+| Linux .deb | No — download and reinstall manually |
