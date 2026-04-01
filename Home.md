@@ -64,7 +64,7 @@
 
 ### Redesigned Right Panel
 - VS Code-style vertical tabs on the right edge — pin to keep panels open, unpin to auto-hide
-- Panels: Variables, AI Assistant, Git Sync, and Notifications
+- Panels: Variables, AI Assistant, Git Sync, Notifications, and MCP
 
 ### Notifications Center
 - All notifications in one searchable panel — dismiss, clear all, or sync directly
