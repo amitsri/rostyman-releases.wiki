@@ -1,6 +1,6 @@
 # Rostyman Documentation
 
-**Rostyman** is a local-first, privacy-focused desktop API client. A powerful alternative to Postman that runs entirely on your machine with no account required.
+**Rostyman** is a local-first, privacy-focused desktop API client that runs entirely on your machine with no account required.
 
 ## Quick Start
 
