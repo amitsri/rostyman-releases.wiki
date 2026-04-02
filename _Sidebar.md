@@ -28,12 +28,14 @@
 - [MCP Server](MCP-Server)
 - [MCP Client](MCP-Client)
 
+**Sharing**
+- [Cloud Storage](Cloud-Storage)
+- [Source Watching](Source-Watching)
+- [Notifications](Notifications)
+
 **Tools**
 - [AI Assistant](AI-Assistant)
 - [Language Manager](Language-Manager)
 - [Themes & Appearance](Themes)
 - [Git Sync](Git-Sync)
-- [Cloud Storage](Cloud-Storage)
-- [Notifications](Notifications)
-- [Source Watching](Source-Watching)
 - [Data Management](Data-Management)

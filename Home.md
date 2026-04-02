@@ -12,27 +12,23 @@
 
 - [Getting Started](Getting-Started)
 - [Collections & Requests](Collections-and-Requests)
-- [Environments & Variables](Environments-and-Variables)
-- [Authentication](Authentication)
-- [Scripting](Scripting)
 - [AI Assistant](AI-Assistant)
-- [Visual Workflow Editor](Visual-Workflow-Editor)
-- [Flow Tracer](Flow-Tracer)
-- [Scheduler](Scheduler)
-- [CLI Runner (rosty-cli)](CLI-Runner)
-- [Language Manager](Language-Manager)
+- [Scripting](Scripting)
 - [Mock Server](Mock-Server)
-- [gRPC Support](gRPC)
-- [GraphQL Support](GraphQL)
-- [WebSocket Support](WebSocket)
-- [Socket.IO Support](Socket-IO)
-- [MQTT Support](MQTT)
-- [MCP Server](MCP-Server)
-- [MCP Client](MCP-Client)
-- [Themes & Appearance](Themes)
-- [Git Sync](Git-Sync)
+- [Cloud Storage](Cloud-Storage)
+- [Source Watching](Source-Watching)
+- [Notifications](Notifications)
 - [Data Management](Data-Management)
+- [Git Sync](Git-Sync)
+- [Themes & Appearance](Themes)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
+
+### Protocols
+- [WebSocket](WebSocket)
+- [Socket.IO](Socket-IO)
+- [MQTT](MQTT)
+- [GraphQL](GraphQL)
+- [gRPC](gRPC)
 
 ## Protocols
 
@@ -40,48 +36,37 @@
 |----------|--------|
 | HTTP/HTTPS | Full support |
 | GraphQL | Full support |
-| gRPC | Full support (Unary, Server/Client/Bidi streaming, Auth, Scripts) |
+| gRPC | Full support (Unary, Server/Client/Bidi streaming) |
 | WebSocket | Full support |
-| Socket.IO | Full support (Emit, Events, Auth, Reconnection) |
+| Socket.IO | Full support (Emit, Events, Auth) |
 | MQTT | Full support (Publish, Subscribe, QoS 0/1/2, Retain) |
+| SSE | Full support (Server-Sent Events) |
+| MCP | Full support (Server + Client) |
 
-## What's New in v0.1.0-beta.11
+## MCP — AI Agent Integration
 
-### Share to Cloud
-- Connect Google Drive or Dropbox in Settings, right-click a collection, and share it to the cloud
-- Your teammate imports the shared link — the collection stays in sync automatically
+Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI tools interact with your collections:
 
-### Drag & Drop Import
-- Drop any supported file onto the app window to import it instantly
-- Auto-detects the format — Postman, Insomnia, OpenAPI, HAR, Bruno, Thunder Client, Hoppscotch, cURL, or Rostyman
+- **13 tools** for reading, executing, and creating API resources
+- Works with Claude Desktop, Claude Code, Cursor, Windsurf, VS Code
+- TLS/HTTPS support via mkcert for secure connections
+- Tunnel support (ngrok, cloudflared) for remote AI agent access
+- Connected clients tracking with disconnect capability
+- Request-level logging with tool call timing
 
-### Source Watching & URL Sync
-- Rostyman watches linked files and URLs for changes and notifies you when something is updated
-- One click to sync the latest version — configure the check interval in Settings
+## Cloud Sharing
 
-### .rostyman File Association
-- Double-click any `.rostyman` file to open it directly in Rostyman (Windows, macOS, Linux)
+Share collections with teammates via Google Drive or Dropbox:
 
-### Redesigned Right Panel
-- VS Code-style vertical tabs on the right edge — pin to keep panels open, unpin to auto-hide
-- Panels: Variables, AI Assistant, Git Sync, Notifications, and MCP
+- Upload and generate shareable links
+- Publish updates to keep the shared file current
+- Automatic link validation on startup
+- Deleted shares go to Trash for recovery
 
-### Notifications Center
-- All notifications in one searchable panel — dismiss, clear all, or sync directly
-- Native OS notifications when the app is in the background
-
-### Other
-- Reset Settings option — reset preferences without losing data
-- Fully translated interface (1533 keys across 18 languages)
-- Help menu links to rostyman.com and Wiki
-
-See [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.11).
-
-## Documentation Site
-
-Visit [rostyman.com](https://rostyman.com) for comprehensive documentation, screenshots, and demo collections.
+See [Cloud Storage](Cloud-Storage) for details.
 
 ## Support
 
 - [Report a Bug](https://github.com/amitsri/rostyman-releases/issues)
 - [Release Notes](https://github.com/amitsri/rostyman-releases/releases)
+- [Documentation Site](https://rostyman.com)

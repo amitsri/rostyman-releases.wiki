@@ -10,10 +10,10 @@ Rostyman includes a Notifications Center that keeps you informed about important
 ## What Gets Notified
 
 - **Source changes** — when a linked source file or URL has been updated since your last import
-- **Sync events** — cloud storage sync completions and conflicts
+- **Cloud share warnings** — when a shared cloud link becomes invalid (file may have been deleted)
 - **Update available** — a new version of Rostyman is ready to install
-- **Import results** — success or failure after importing a collection
-- **Scheduler events** — when a scheduled job runs or fails
+- **MCP errors** — when the MCP server encounters critical errors
+- **Scheduler failures** — when a scheduled job fails
 
 ## Managing Notifications
 
@@ -30,15 +30,19 @@ Use the **search bar** at the top of the panel to filter notifications by keywor
 
 When a collection was imported from a file or URL, Rostyman watches for changes. When a change is detected:
 
-1. A notification appears with the collection name and the type of change
+1. A notification appears with the collection name
 2. Click **Sync Now** on the notification to pull in the latest version
 3. Or dismiss the notification to keep your current version
 
 See [Source Watching](Source-Watching) for details on how file and URL monitoring works.
 
+## Cloud Share Link Validation
+
+Rostyman checks cloud share links on startup and periodically. If a link returns an error (file deleted from cloud storage), a warning notification appears. Temporary network issues are ignored to avoid false alarms.
+
 ## Native OS Notifications
 
-When Rostyman is minimized to the system tray, important notifications are delivered through your operating system's native notification system:
+When Rostyman is minimized to the system tray or not focused, important notifications are delivered through your operating system's native notification system:
 
 - **Windows** — appears in the notification area (bottom-right)
 - **macOS** — appears as a banner notification
@@ -49,5 +53,5 @@ Click a native notification to bring Rostyman back to the foreground.
 ## Tips
 
 - The bell icon shows a badge count when you have unread notifications
-- Notifications are stored for the current session — they reset when you restart the app
-- Source change notifications include a direct **Sync Now** action so you can update with one click
+- Notifications are **persisted in SQLite** — they survive app restarts
+- Source change notifications include a direct **Sync Now** action for one-click updates
