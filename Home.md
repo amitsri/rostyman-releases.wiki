@@ -65,6 +65,17 @@ Share collections with teammates via Google Drive or Dropbox:
 
 See [Cloud Storage](Cloud-Storage) for details.
 
+## What's New in beta.13
+
+- **Workspace Management** — multiple workspaces with per-workspace settings, export/import as `.rostyman-workspace`
+- **Binary Response Viewer** — images, video, audio, PDF, CSV rendered natively
+- **Update Manager** — silent background updates, status bar badge, full release history
+- **Environment selector on all protocols** — WS, gRPC, Socket.IO, MQTT, SSE, MCP
+- **Multi-select** in collection tree (Ctrl+Click / Shift+Click)
+- **Screenshot to clipboard** (Ctrl+Shift+P)
+- **Full i18n** for Scheduler, MCP, WebSocket, Socket.IO, MQTT, gRPC tabs in all 18 languages
+- **Welcome dialog** + pre-loaded demo workspace on first run
+
 ## Support
 
 - [Report a Bug](https://github.com/amitsri/rostyman-releases/issues)
