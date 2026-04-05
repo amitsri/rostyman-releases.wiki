@@ -18,6 +18,7 @@
 - [MQTT](MQTT)
 
 **Automation**
+- [Visual Workflows](Visual-Workflows)
 - [Visual Workflow Editor](Visual-Workflow-Editor)
 - [Flow Tracer](Flow-Tracer)
 - [Scheduler](Scheduler)

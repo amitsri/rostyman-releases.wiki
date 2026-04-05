@@ -10,18 +10,23 @@
 
 ## Features
 
-- [Getting Started](Getting-Started)
-- [Collections & Requests](Collections-and-Requests)
-- [AI Assistant](AI-Assistant)
-- [Scripting](Scripting)
-- [Mock Server](Mock-Server)
-- [Cloud Storage](Cloud-Storage)
-- [Source Watching](Source-Watching)
-- [Notifications](Notifications)
-- [Data Management](Data-Management)
-- [Git Sync](Git-Sync)
-- [Themes & Appearance](Themes)
-- [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Getting Started](Getting-Started) — Install, first launch, and your first request
+- [Workspace Management](Workspace-Management) — Create, switch, configure, export, and import workspaces
+- [Workspaces](Workspaces) — Reference guide: workspace settings, proxy, tab persistence, and data isolation
+- [Visual Workflows](Visual-Workflows) — Build multi-step API automation with retry, assertions, error handling, and run history
+- [Collections & Requests](Collections-and-Requests) — Organize and send API requests
+- [Binary Response Viewer](Binary-Response-Viewer) — Automatic rendering of images, video, audio, PDF, CSV, and SVG responses
+- [Update Manager](Update-Manager) — Automatic background updates, manual checks, and release history
+- [AI Assistant](AI-Assistant) — Built-in AI for generating and explaining requests
+- [Scripting](Scripting) — Pre-request and test scripts using the `rm.*` API
+- [Mock Server](Mock-Server) — Local mock servers with dynamic routes and variables
+- [Cloud Storage](Cloud-Storage) — Share collections via Google Drive or Dropbox
+- [Source Watching](Source-Watching) — Keep collections in sync with local files or URLs
+- [Notifications](Notifications) — In-app notification center and alert types
+- [Data Management](Data-Management) — Backup, restore, reset, and custom data location
+- [Git Sync](Git-Sync) — Version-control your collections with Git
+- [Themes & Appearance](Themes) — 20 built-in themes and custom theme editor
+- [Keyboard Shortcuts](Keyboard-Shortcuts) — Complete shortcut reference
 
 ### Protocols
 - [WebSocket](WebSocket)
@@ -54,6 +59,28 @@ Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI to
 - Connected clients tracking with disconnect capability
 - Request-level logging with tool call timing
 
+## What's New in beta.14
+
+**Workflow Editor Redesign** — rich node cards with type icons and live status badges, undo/redo, layout direction picker, snap-to-grid, zoom slider, and save-to-image.
+
+**Complete Free-Tier Workflow Features:**
+- **Retry logic** — automatic retries with fixed/linear/exponential backoff and per-status-code rules
+- **Response assertions** — pass/fail checks on status, body (JSONPath), headers, and response time — no scripting needed
+- **Error handling edges** — every node has an error handle; connect it to route failures gracefully
+- **Run history** — every execution is saved; replay the full trace with timings and variable values
+- **Sub-workflow node** — call another workflow as a step to reuse common patterns
+- **Comment nodes** — sticky-note annotations for documenting workflows
+- **Import / Export** — share workflows as `.rostyman-workflow` files
+- **5 built-in templates** — Health Check, Data Pipeline, Auth Flow, CRUD Suite, Retry Resilience
+
+**Other improvements:**
+- Pencil edit icon on all tab titles — click to rename, cursor placed at end
+- Full translations for WebSocket, Socket.IO, MQTT, gRPC, and GraphQL status messages in all 18 languages
+
+See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.14) for details.
+
+---
+
 ## Cloud Sharing
 
 Share collections with teammates via Google Drive or Dropbox:
@@ -64,17 +91,6 @@ Share collections with teammates via Google Drive or Dropbox:
 - Deleted shares go to Trash for recovery
 
 See [Cloud Storage](Cloud-Storage) for details.
-
-## What's New in beta.13
-
-- **Workspace Management** — multiple workspaces with per-workspace settings, export/import as `.rostyman-workspace`
-- **Binary Response Viewer** — images, video, audio, PDF, CSV rendered natively
-- **Update Manager** — silent background updates, status bar badge, full release history
-- **Environment selector on all protocols** — WS, gRPC, Socket.IO, MQTT, SSE, MCP
-- **Multi-select** in collection tree (Ctrl+Click / Shift+Click)
-- **Screenshot to clipboard** (Ctrl+Shift+P)
-- **Full i18n** for Scheduler, MCP, WebSocket, Socket.IO, MQTT, gRPC tabs in all 18 languages
-- **Welcome dialog** + pre-loaded demo workspace on first run
 
 ## Support
 
