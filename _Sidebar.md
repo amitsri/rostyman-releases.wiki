@@ -30,6 +30,7 @@
 - [MCP Client](MCP-Client)
 
 **Sharing**
+- [File Sharing](File-Sharing)
 - [Cloud Storage](Cloud-Storage)
 - [Source Watching](Source-Watching)
 - [Notifications](Notifications)

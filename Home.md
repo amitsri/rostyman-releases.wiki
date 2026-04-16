@@ -20,6 +20,7 @@
 - [AI Assistant](AI-Assistant) — Built-in AI for generating and explaining requests
 - [Scripting](Scripting) — Pre-request and test scripts using the `rm.*` API
 - [Mock Server](Mock-Server) — Local mock servers with dynamic routes and variables
+- [File Sharing](File-Sharing) — Send files and chat with other devices on your local network — no cloud required
 - [Cloud Storage](Cloud-Storage) — Share collections via Google Drive or Dropbox
 - [Source Watching](Source-Watching) — Keep collections in sync with local files or URLs
 - [Notifications](Notifications) — In-app notification center and alert types
