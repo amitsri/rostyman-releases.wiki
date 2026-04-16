@@ -61,7 +61,7 @@ See: [WebSocket](WebSocket) · [Socket.IO](Socket-IO) · [MQTT](MQTT) · [GraphQ
 
 Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI tools interact with your collections:
 
-- **18 tools** for reading, executing, and creating API resources
+- **13 tools** for reading, executing, and creating API resources
 - Works with Claude Desktop, Claude Code, Cursor, Windsurf, VS Code
 - TLS/HTTPS support via mkcert for secure connections
 - Tunnel support (ngrok, cloudflared) for remote AI agent access
