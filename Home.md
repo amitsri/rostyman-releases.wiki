@@ -48,6 +48,22 @@
 | SSE | Full support (Server-Sent Events) |
 | MCP | Full support (Server + Client) |
 
+## What's New in beta.15
+
+- **Groups tab** — Members list, merged message timeline with emoji reactions and date separators, Sent Files, and Received Files, all in one place
+- **Stable device identity** — hardware IDs (BIOS UUID / IOPlatformUUID / machine-id) replace IP-based identity; contacts and block lists survive IP changes and reinstalls
+- **Instant offline** — toggling Auto-Discovery off makes you disappear from other devices immediately
+- **Emoji reactions** — hover any message to react; supports 700+ emojis, shortcodes, real-time sync
+- **Message delivery status** — Sent / Delivered / Pending / Failed indicators on every message
+- **Offline message queuing** — messages queue and auto-deliver when the recipient reconnects (up to 24 hours)
+- **File attachment cards** — files sent with a message appear as attachment cards in the chat bubble on both sides
+- **Device tab memory** — remembers which tab you were on for each device across restarts
+- **Stronger block enforcement** — blocks now apply by hardware ID, not IP address
+
+[Full release notes →](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.15)
+
+---
+
 ## MCP — AI Agent Integration
 
 Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI tools interact with your collections:
