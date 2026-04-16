@@ -35,13 +35,9 @@
 - [Source Watching](Source-Watching)
 - [Notifications](Notifications)
 
-**Workspaces & UI**
-- [Workspace Management](Workspace-Management)
-- [Binary Response Viewer](Binary-Response-Viewer)
-- [Update Manager](Update-Manager)
-
 **Tools**
 - [AI Assistant](AI-Assistant)
+- [Binary Response Viewer](Binary-Response-Viewer)
 - [Language Manager](Language-Manager)
 - [Themes & Appearance](Themes)
 - [Git Sync](Git-Sync)
