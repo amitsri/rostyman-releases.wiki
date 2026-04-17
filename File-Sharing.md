@@ -156,3 +156,65 @@ Open **Settings → File Sharing** to configure:
 ## Logs
 
 Each device tab has a **Logs** sub-tab showing a detailed log of all activity with that device — connections, transfers, messages, and errors. Logs can be filtered by level and category, exported to a file, or copied to the clipboard.
+
+---
+
+## Quick Share (Right Panel)
+
+**Quick Share** is a fast-access panel in the right sidebar for sending files and messages to trusted devices without opening the full File Sharing panel.
+
+### Opening Quick Share
+
+Press **Ctrl+J** (or click the panel icon in the status bar) and select the **Quick Share** tab from the vertical strip on the right edge of the window.
+
+### How to Use
+
+1. **Add files** — drag and drop files onto the panel, or click **Add Files** to browse
+2. **Select a device** — search and pick from your trusted, non-blocked devices. A green dot shows which devices are currently online
+3. **Optional message** — attach a text message (supports `:shortcode:` → emoji conversion automatically)
+4. **Optional password** — check **Password protect** to encrypt the transfer
+5. Click **Send**
+
+### Transfer Status
+
+| Status | Meaning |
+|--------|---------|
+| Waiting for approval | Recipient has been notified |
+| Sending (N%) | Transfer in progress |
+| Delivered | Recipient received all files |
+| Failed | Transfer could not complete |
+
+---
+
+## File Inbox (Right Panel)
+
+**File Inbox** shows all incoming file transfer requests. A badge on the tab shows how many pending approvals are waiting.
+
+### Opening File Inbox
+
+Press **Ctrl+J** and select the **File Inbox** tab from the right panel strip.
+
+### Reviewing Requests
+
+Each incoming transfer entry shows:
+- Sender name and device
+- File names (up to 3 listed, "+N more" for additional files)
+- Total file count and size
+- Any message attached by the sender
+
+### Actions
+
+| Action | When | What it does |
+|--------|------|-------------|
+| **Accept** | Pending | Begin receiving the files |
+| **Reject** | Pending | Decline the transfer |
+| **Reject & Block** | Pending | Decline and block all future transfers from that device |
+| **Dismiss ✕** | Completed / Timed out | Remove the entry |
+
+### Password-Protected Transfers
+
+If the sender encrypted the transfer, a password field appears after you click **Accept**. Enter the passphrase the sender used to decrypt and receive the files.
+
+### Progress & Completion
+
+A progress bar tracks the download. Once complete, a **Show in Folder** link opens the download location. Use **Clear Completed** to batch-dismiss all finished entries at once.
