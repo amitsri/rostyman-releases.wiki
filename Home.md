@@ -60,25 +60,15 @@ Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI to
 - Connected clients tracking with disconnect capability
 - Request-level logging with tool call timing
 
-## What's New in beta.14
+## What's New in beta.16
 
-**Workflow Editor Redesign** — rich node cards with type icons and live status badges, undo/redo, layout direction picker, snap-to-grid, zoom slider, and save-to-image.
+**Databases — connection color badge** — the color you pick in the connection wizard now drives a colored badge in the sidebar and the database tab header, making it easy to tell environments apart at a glance (e.g., red = production, green = dev).
 
-**Complete Free-Tier Workflow Features:**
-- **Retry logic** — automatic retries with fixed/linear/exponential backoff and per-status-code rules
-- **Response assertions** — pass/fail checks on status, body (JSONPath), headers, and response time — no scripting needed
-- **Error handling edges** — every node has an error handle; connect it to route failures gracefully
-- **Run history** — every execution is saved; replay the full trace with timings and variable values
-- **Sub-workflow node** — call another workflow as a step to reuse common patterns
-- **Comment nodes** — sticky-note annotations for documenting workflows
-- **Import / Export** — share workflows as `.rostyman-workflow` files
-- **5 built-in templates** — Health Check, Data Pipeline, Auth Flow, CRUD Suite, Retry Resilience
+**Databases — drag and drop in Projects view** — hover any connection to reveal a grip handle, then drag it onto a group header to move it, or onto "Unassigned" to remove it from a group.
 
-**Other improvements:**
-- Pencil edit icon on all tab titles — click to rename, cursor placed at end
-- Full translations for WebSocket, Socket.IO, MQTT, gRPC, and GraphQL status messages in all 18 languages
+**Databases — redesigned Assign to Group dialog** — now wider, with a search box to filter projects and groups, and a "+ New Group" inline button under each project so you can create a group without leaving the flow.
 
-See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.14) for details.
+See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.16) for details.
 
 ---
 

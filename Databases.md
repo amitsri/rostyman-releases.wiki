@@ -35,6 +35,15 @@ Toggle **Use connection string** to paste a full URI (`postgres://user:pass@host
 
 Enable **SSH Tunnel** to route the connection through a jump host. Supports password or private key (`.pem` / `.ppk`) authentication. Works with all database types.
 
+### Connection Color
+
+Each connection has a **Color** picker in the wizard. The chosen color is used throughout the UI:
+
+- **Sidebar** — a colored square badge (with the driver icon in white) identifies the connection at a glance
+- **Tab header** — the same colored badge appears next to the connection name when the tab is open
+
+Color-coding is useful for environment safety: for example, red for production connections, green for local dev, and yellow for staging.
+
 ### Environment Variables
 
 Any field supports `{{variable}}` tokens — resolved from globals, vault, and active environment at connect time:
@@ -129,6 +138,25 @@ Organize connections into a **Project → Group → Connection** hierarchy:
 - Double-click a project or group name to rename inline
 
 View mode is saved across restarts. Connections work identically inside or outside a project.
+
+### Assign to Group Dialog
+
+The **Assign to Group** dialog (opened via the folder icon on a connection) has been redesigned:
+
+- Shows the connection name at the top for context
+- **Search box** to filter projects and groups by name
+- **+ New Group** button under each project — create a group inline without leaving the dialog
+- Select a group (or the project root) to assign the connection, then confirm
+
+### Drag and Drop
+
+In the Projects view, connections can be reorganised by dragging:
+
+- Hover a connection row to reveal the **grip handle** on the left
+- **Drag onto a group header** to move the connection into that group
+- **Drag onto the "Unassigned" header** to remove the connection from any group
+
+Drag and drop is an alternative to the Assign to Group dialog for quick reorganisation.
 
 ---
 
