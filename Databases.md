@@ -55,9 +55,24 @@ Left panel — tree of tables and views with column names, data types, nullable 
 
 Search box filters by table or column name. Live schema powers SQL autocomplete.
 
+#### Schema Selector (PostgreSQL, SQL Server)
+
+When the connected database has more than one user schema, a **Schema** dropdown appears at the top of the schema browser. Select a schema to reload the table list and update SQL autocomplete for that schema.
+
+- PostgreSQL defaults to `public` (or the **Default Schema** set in the connection's Advanced tab)
+- SQL Server defaults to `dbo`
+- MySQL, SQLite, MongoDB, and Redis do not show this dropdown
+
 ### Query Editor
 
-Monaco editor with SQL/MongoDB intellisense from the live schema.
+Monaco editor with SQL/MongoDB intellisense from the live schema. Autocomplete is schema-aware:
+
+- After `FROM` / `JOIN` — suggests table names; also suggests `schema.table` qualified names when multiple schemas are present
+- After `tablename.` — suggests columns for that table
+- After `schemaname.` — suggests table names in that schema
+- After `schemaname.tablename.` — suggests columns for that table
+
+Completions update automatically when the schema selector changes.
 
 | Action | How |
 |--------|-----|
@@ -67,6 +82,10 @@ Monaco editor with SQL/MongoDB intellisense from the live schema.
 | AI assist | **AI Assist** → describe in plain English → `Enter` |
 
 **Destructive query guard** — queries containing `DROP`, `TRUNCATE`, unfiltered `DELETE`, or `ALTER TABLE DROP` require typing `confirm` to unlock the Run button.
+
+#### Multiple Query Tabs
+
+Click **+** in the right-panel tab strip to open additional query tabs — each has its own SQL, results, and running state. Close a tab with **×** (the last tab stays). All tab SQL is saved automatically and restored when you reopen the connection.
 
 #### AI Query Assistant
 
@@ -83,6 +102,8 @@ Type a plain-English description and press Enter to generate SQL. The assistant 
 ### Browse Tab
 
 Paginated table data with column filter, multi-column sort, and inline cell editing. Changes queue in a preview bar until **Commit changes** or **Discard**. Requires a primary key for editing.
+
+Three icons in the far-right of the browse toolbar expose the generated SQL: **Eye** (hover tooltip), **Copy** (clipboard), **External link** (open in a new query tab for editing). Each browse tab remembers its own schema — switching the Schema dropdown does not break open browse tabs on Refresh. Browse tab state (schema, page, filters, sort) is restored when you reopen the connection.
 
 ### Import Data
 
@@ -148,4 +169,6 @@ Open via the **puzzle icon** in the Databases sidebar header.
 - Use **connection string mode** for cloud databases (Neon, Supabase, PlanetScale) that provide a ready-made URI.
 - **SSH Tunnel** works with all database types — connect to databases behind a bastion host.
 - **DB Projects** are cosmetic; they don't affect connection behavior.
-- The **feature guide** (BookOpen icon in the sidebar header) gives a 5-step interactive tour.
+- The **feature guide** (BookOpen icon in the sidebar header) gives a 5-step interactive tour. If no connections exist when you click it, a sample PostgreSQL connection is created automatically.
+- For PostgreSQL with multiple schemas, set the **Default Schema** in the connection's Advanced tab so the correct schema is pre-selected on connect.
+- Use `schema.tablename` syntax in queries — autocomplete recognises schema names and suggests their tables.
