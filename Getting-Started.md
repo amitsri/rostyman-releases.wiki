@@ -18,26 +18,25 @@ Download the latest release for your platform from the [Releases page](https://g
 4. Now open Rostyman from Applications normally
 
 ### Linux
-
-Two options are available:
-
-**Option 1: AppImage (recommended — auto-updates)**
 1. Download `Rostyman-x.x.x.AppImage`
 2. Make it executable: `chmod +x Rostyman-x.x.x.AppImage`
 3. Run it: `./Rostyman-x.x.x.AppImage`
-
-**Option 2: .deb package (Debian/Ubuntu)**
-1. Download `rostyman_x.x.x_amd64.deb`
-2. Install: `sudo dpkg -i rostyman_x.x.x_amd64.deb`
-3. Launch from your application menu or run `rostyman`
-
-> **Note:** AppImage supports automatic updates. The .deb package requires manual download and reinstall for updates.
 
 ## First Launch
 
 On first launch, Rostyman creates a local SQLite database to store all your data. Everything stays on your machine.
 
+A welcome dialog will offer to **load the demo collection** — a showcase of 76 example requests covering HTTP, GraphQL, WebSocket, gRPC, Socket.IO, MQTT, MCP, and more. You can also load it later from **Help > Load Demo Collection**.
+
 The default theme is **Rostyman Light** — you can change it in Settings > Appearance or from the theme dropdown in the title bar.
+
+## Workspaces
+
+Rostyman organizes your work into **workspaces**. The default workspace is "My Workspace". You can create additional workspaces for different projects using the workspace switcher in the center of the title bar. See [Workspaces](Workspaces) for details.
+
+## Updates
+
+Rostyman checks for updates automatically. You can also check manually in **Settings > About > Updates** tab, or click the version number in the title bar. The update manager lets you upgrade, downgrade, or install specific versions.
 
 ## Creating Your First Request
 
@@ -52,34 +51,6 @@ The default theme is **Rostyman Light** — you can change it in Settings > Appe
 2. Create a new collection or select an existing one
 3. Choose a folder (optional)
 4. Click **Save**
-
-## Importing Collections
-
-### From a File
-
-1. Go to **File > Import** (or press `Ctrl+O`)
-2. Browse and select a file — Rostyman supports Postman, Insomnia, Hoppscotch, Thunder Client, Bruno, OpenAPI, cURL, and HAR formats
-3. Click **Import** and the collection appears in your sidebar
-
-### Drag and Drop
-
-You can also import by dragging a file directly into the Rostyman window:
-
-1. Drag a `.json`, `.yaml`, `.rostyman`, or other supported file from your file manager
-2. Drop it anywhere in the Rostyman window
-3. Rostyman detects the format automatically and imports the collection
-
-### Import from URL
-
-1. Go to **File > Import** (or press `Ctrl+O`)
-2. Select the **URL** tab
-3. Paste a URL pointing to a collection file (e.g., a raw GitHub link)
-4. Click **Import**
-5. Rostyman downloads and imports the collection, and remembers the URL for future sync
-
-### .rostyman File Association
-
-Rostyman registers itself as the default handler for `.rostyman` files. Double-click any `.rostyman` file on your computer to open it directly in the app. The collection is imported automatically.
 
 ## Using the AI Assistant
 
@@ -115,12 +86,3 @@ When you close Rostyman, it minimizes to the system tray instead of quitting. Cl
 ## Auto-Updates
 
 Rostyman checks for updates automatically. When a new version is available, it downloads in the background and you'll receive a system notification. Install on next restart or check manually via Help > Check for Updates.
-
-### Auto-Update by Platform
-
-| Platform | Auto-update |
-|---|---|
-| Windows (.exe) | Yes |
-| macOS (.dmg) | Yes |
-| Linux AppImage | Yes |
-| Linux .deb | No — download and reinstall manually |
