@@ -60,15 +60,25 @@ Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI to
 - Connected clients tracking with disconnect capability
 - Request-level logging with tool call timing
 
-## What's New in beta.16
+## What's New in beta.17
 
-**Databases — connection color badge** — the color you pick in the connection wizard now drives a colored badge in the sidebar and the database tab header, making it easy to tell environments apart at a glance (e.g., red = production, green = dev).
+**ER Diagram** — open a visual entity-relationship diagram for any database schema as a tab inside the database panel. Relationships are detected automatically from column names. Drag nodes to rearrange, export to PNG or PDF, and reopen instantly from cache.
 
-**Databases — drag and drop in Projects view** — hover any connection to reveal a grip handle, then drag it onto a group header to move it, or onto "Unassigned" to remove it from a group.
+**Rich EXPLAIN Visualizer** — the Explain button now shows a colour-coded execution plan tree for PostgreSQL, a full colour-coded table for MySQL/MariaDB, a parent-child tree for SQLite, and highlighted plain text for other drivers.
 
-**Databases — redesigned Assign to Group dialog** — now wider, with a search box to filter projects and groups, and a "+ New Group" inline button under each project so you can create a group without leaving the flow.
+**AI Query Assistant** — type what you want to retrieve in plain English and the AI writes the query using your live schema (actual table and column names).
 
-See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.16) for details.
+**AI Schema Analysis** — review your entire database schema with the AI. Get specific recommendations for missing indexes, constraints, data-type improvements, and other design problems.
+
+**Stored Procedure / Function Generator** — describe what you want in plain English; the AI generates the correct DDL for your database and puts it into the query editor.
+
+**Generate CRUD API Collection** — click Generate API to automatically create a full Rostyman collection from your schema — one folder per table with List, Get, Create, Update, and Delete requests.
+
+**Query History & Saved Queries** — every query you run is saved to a searchable history. Save any query with a name, tags, and folder and reload it with one click.
+
+**MongoDB document cards & Redis key browser** — MongoDB results are now shown as expandable document cards; Redis connections have a key browser with pattern filtering and per-key delete.
+
+See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.17) for details.
 
 ---
 
