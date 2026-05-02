@@ -62,11 +62,37 @@ Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI to
 
 ## What's New in beta.16
 
-**Databases — connection color badge** — the color you pick in the connection wizard now drives a colored badge in the sidebar and the database tab header, making it easy to tell environments apart at a glance (e.g., red = production, green = dev).
+**Database clients (headline)** — Rostyman is now also a database client. Eight drivers (SQLite, PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, MongoDB, Redis, CockroachDB) with a redesigned connection wizard, schema browser, Monaco-based query editor with schema-aware autocomplete, browse mode with multi-column sort and inline editing, EXPLAIN visualizer, and per-driver brand icons in the sidebar.
 
-**Databases — drag and drop in Projects view** — hover any connection to reveal a grip handle, then drag it onto a group header to move it, or onto "Unassigned" to remove it from a group.
+**ER Diagram** — visual entity-relationship diagram with auto-detected foreign keys, drag-to-rearrange tables (positions persist across restarts), high-resolution PNG export, true vector PDF export, and shareable layout JSON export/import.
 
-**Databases — redesigned Assign to Group dialog** — now wider, with a search box to filter projects and groups, and a "+ New Group" inline button under each project so you can create a group without leaving the flow.
+**AI Database Tools** — natural-language query assistant, AI schema analysis, and AI-generated stored procedures / functions / triggers / views.
+
+**Generate CRUD API Collection** — one click in the database panel toolbar creates a full collection of HTTP requests from your schema (List / Get by ID / Create / Update / Delete per table).
+
+**Query History & Saved Queries** — every query auto-saved per connection; save important queries with name, description, tags, and folders.
+
+**MongoDB document cards & Redis key browser** — type-aware native views.
+
+**DB Projects** — three-level hierarchy (Project → Group → Connection), drag-drop between groups, redesigned Assign-to-Group dialog with inline + New Group.
+
+**AI Tool-Use beyond databases** — the AI assistant can now create collections, folders, requests, and full visual workflows directly from chat.
+
+**Convert WEBM Recordings to MP4** — quality / resolution / audio presets, system FFmpeg detection, surfaced FFmpeg errors on failure.
+
+**Universal Ctrl+S Save** — every protocol tab now saves on Ctrl+S.
+
+**Sidebar More popup** — bottom rail consolidated to More · Trash · Settings; Themes / Languages / Git / AI / Plugins / Cookies grouped in a flyout. Theme Manager and Language Manager now reachable from the UI.
+
+**File Sharing — device-global** — devices, groups, and messages follow you across workspace switches.
+
+**Themed in-app dialogs** everywhere; **live font changes** without restart.
+
+**Performance** — renderer bundle 5 MB → 1.6 MB; bulk schema introspection (no more N+1 for PostgreSQL/MySQL/MSSQL); Monaco tab-open lag fixed.
+
+**Security hardening** — git command-injection eliminated, updater host allowlist, scheme allowlist on shell open, MCP CSP headers, analytics secrets redactor.
+
+**Internationalisation** — all 18 languages now in full key parity at 3,529 strings; major translation pass across 17 non-English languages (295–422 strings translated each).
 
 See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.16) for details.
 
