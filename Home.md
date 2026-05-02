@@ -60,6 +60,28 @@ Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI to
 - Connected clients tracking with disconnect capability
 - Request-level logging with tool call timing
 
+## What's New in beta.16.1
+
+**Generate API Collection — Progress Dialog** — generating from your database schema now shows table count → request count stats with a live progress bar, and the sidebar refreshes the moment generation completes.
+
+**ER Diagram — MiniMap** — drag the bottom-right viewport rectangle to pan, scroll to zoom. Useful for large schemas.
+
+**Zoom to Area** — both ER and Workflow now have a Zoom to Area button (crop icon). Click → drag a rectangle → release to zoom into that area. Esc cancels.
+
+**Workflow Tracer** — rows now show real final status (✓/✗/skipped) instead of perpetual spinners after a run completes. Delay rows show "waiting 5000ms…" / "waited 5000ms" so you can tell whether a wait is active.
+
+**Transform Node Wildcards** — path expressions support `[*]`, so `$[*].title` now extracts an array of values (was returning null).
+
+**Workflow Stop Button** — clicking Stop during a long Delay now interrupts immediately (was doing nothing).
+
+**Feature Guides Reordered** — every guide now follows strict left-to-right, top-to-bottom reading order so spotlight popups stop jumping around the screen.
+
+**PNG Export Console Cleanup** — silenced the `SecurityError` flood from cross-origin font embedding during ER/Workflow PNG exports.
+
+See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.16.1) for details.
+
+---
+
 ## What's New in beta.16
 
 **Database clients (headline)** — Rostyman is now also a database client. Eight drivers (SQLite, PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, MongoDB, Redis, CockroachDB) with a redesigned connection wizard, schema browser, Monaco-based query editor with schema-aware autocomplete, browse mode with multi-column sort and inline editing, EXPLAIN visualizer, and per-driver brand icons in the sidebar.
