@@ -42,7 +42,7 @@ Click the **⋯** (three dots) button on any workspace row to access:
 - Shows a **DEFAULT** badge in the switcher
 - Cannot be renamed or deleted
 - Is automatically selected when another workspace is deleted
-- Receives all existing data when upgrading from beta.12 or earlier
+- Receives all existing data when upgrading from earlier versions
 
 ## Workspace Settings Tab
 

@@ -26,7 +26,7 @@ Folders organize requests within a collection. Click a folder name in the sideba
 
 ### Folder Settings Tab
 - **Overview** — folder name, request count, subfolder count, breadcrumb navigation
-- **Authorization** — set auth type for the folder (Bearer Token, Basic Auth, API Key, OAuth 2.0, Digest, AWS, NTLM, Hawk, or Inherit from Parent)
+- **Authorization** — set auth type for the folder (Bearer Token, Basic Auth, API Key, OAuth 2.0, OAuth 1.0, Digest, AWS, NTLM, Hawk, JWT Bearer, Akamai EdgeGrid, ASAP, or Inherit from Parent)
 - **Scripts** — pre-request and post-response scripts with Snippets browser and Beautify
 
 ### Auth Inheritance
@@ -62,7 +62,7 @@ GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS
 
 ### Request Builder Tabs
 - **Params** — URL query parameters
-- **Auth** — Authentication (Bearer, Basic, API Key, OAuth 2.0, Digest, AWS)
+- **Auth** — Authentication (Bearer, Basic, API Key, OAuth 2.0, OAuth 1.0, Digest, AWS, NTLM, Hawk, JWT Bearer, Akamai EdgeGrid, ASAP)
 - **Headers** — Custom headers with auto-complete
 - **Body** — Raw (JSON, XML, HTML, JS, Text), Form Data, URL Encoded, GraphQL, Binary
 - **Scripts** — Pre-request and Post-response scripts
@@ -103,6 +103,7 @@ GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS
 - **WebSocket** — real-time bidirectional communication
 - **Socket.IO** — event-driven real-time communication ([details](Socket-IO))
 - **MQTT** — lightweight publish-subscribe messaging ([details](MQTT))
+- **SSE** — Server-Sent Events; live one-way event streams with Connect/Disconnect ([details](SSE))
 
 ## Sidebar Features
 - **Status dots** — colored dot next to each request showing last response status (hover for details like "Last response: 200 OK")

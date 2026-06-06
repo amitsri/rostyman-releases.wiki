@@ -84,7 +84,7 @@ Removing a share:
 
 ## Tips
 
-- Cloud Storage is optional — Rostyman works fully offline without it
+- Cloud Storage is optional — Rostyman runs fully locally without it
 - Shared collections include requests, folders, environments, and variables
 - Vault secrets are **never** uploaded to the cloud
 - One active cloud share per collection — remove and re-share to switch providers

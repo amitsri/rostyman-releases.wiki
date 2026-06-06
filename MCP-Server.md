@@ -1,116 +1,127 @@
 # MCP Server
 
-Rostyman includes a built-in [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that lets AI tools — such as Claude Desktop, Cursor, and other MCP-compatible clients — read, search, modify, and execute your API collections directly.
+Rostyman includes a built-in MCP (Model Context Protocol) server. When running, AI tools — Claude Desktop, Claude Code, Cursor, Windsurf, VS Code Copilot — can browse your collections, send requests, run workflows and browser tests, query databases, and more.
 
-## How It Works
+## Enabling the MCP Server
 
-When Rostyman is running, the MCP server starts automatically on **localhost:3100**. AI tools connect to this server and gain access to your collections, requests, environments, variables, and history — all without leaving their own interface.
+The MCP server starts automatically when Rostyman launches. To check status or configure it:
 
-This means you can ask Claude Desktop to "list my collections," "send the login request," or "create a new endpoint" and it will interact with Rostyman on your behalf.
+**Settings → Integrations → MCP Server**
 
-## Enabling and Disabling
+Or look for the green dot in the status bar at the bottom of the window.
 
-The MCP server is **enabled by default**. To manage it:
+## Transport Modes
 
-1. Open **Settings > MCP Server**
-2. Toggle the server on or off
-3. Change the port number if 3100 conflicts with another service
-4. Click **Save** to apply changes
-
-The server restarts automatically when you change settings.
-
-## Access Modes
-
-### Local Mode (Default)
-
-- The server listens on `localhost` only
-- No authentication required — only apps on your machine can connect
-- Best for personal use with Claude Desktop, Cursor, or similar tools
-
-### Network Mode
-
-- The server listens on all network interfaces
-- Requires an **auth token** for every connection
-- Use this when you need to connect from another machine or a remote AI tool
-- The auth token is generated automatically — copy it from the MCP Server settings page
-
-## Connecting Claude Desktop
-
-The fastest way to connect Claude Desktop:
-
-1. Open **Settings > MCP Server**
-2. Click **Register with Claude Desktop**
-3. Rostyman automatically adds itself to Claude Desktop's MCP configuration
-4. Restart Claude Desktop to pick up the new server
-
-Alternatively, click **Copy MCP Config** to copy the JSON configuration to your clipboard, then paste it into Claude Desktop's settings file manually.
-
-## Available Tools
-
-The MCP server exposes **18 tools** that AI clients can use:
-
-### Read Tools
-
-| Tool | Description |
+| Mode | How it works |
 |------|-------------|
-| `list_collections` | List all collections in your workspace |
-| `get_collection` | Get full details of a specific collection |
-| `get_request` | Get a specific request with all its settings |
-| `search_requests` | Search across all requests by name, URL, or method |
-| `list_environments` | List all environments in a collection |
-| `get_environment` | Get variables in a specific environment |
-| `get_globals` | Get global variables |
-| `get_history` | Get request history with filters |
-| `get_recent_history` | Get the most recent request/response pairs |
+| **Local** | SSE over `http://localhost:3100` — for AI tools running on the same machine |
+| **Network** | Binds to all interfaces — for tools on other devices; requires a Bearer token |
 
-### Execute Tools
+Switch modes in Settings → Integrations → MCP Server → Transport.
 
-| Tool | Description |
-|------|-------------|
-| `send_request` | Execute a saved request and return the response |
-| `run_collection` | Run all requests in a collection (like the Collection Runner) |
+## Auth Token (Network Mode)
 
-### Write Tools
-
-| Tool | Description |
-|------|-------------|
-| `create_collection` | Create a new collection |
-| `create_request` | Create a new request in a collection or folder |
-| `update_request` | Update an existing request's method, URL, headers, body, etc. |
-| `create_environment` | Create a new environment in a collection |
-| `set_variable` | Set or update an environment, collection, or global variable |
-
-### Import Tools
-
-| Tool | Description |
-|------|-------------|
-| `import_collection` | Import a collection from Postman, Insomnia, OpenAPI, or other formats |
-
-## Endpoints
-
-| Endpoint | Purpose |
-|----------|---------|
-| `http://localhost:3100/sse` | SSE endpoint — AI clients connect here for real-time communication |
-| `http://localhost:3100/health` | Health check — returns server status, uptime, and version |
-
-## Status Bar Indicator
-
-A green **MCP** badge appears in the bottom status bar when the server is running. If the badge is missing or grey, the server is stopped or encountered an error — check **Settings > MCP Server** for details.
-
-## Standalone Mode
-
-You can run the MCP server independently, without the full Rostyman app:
+A cryptographically secure token is generated when Network mode is enabled. AI tools must include it in every request:
 
 ```
-yarn build:mcp
-node dist-mcp/server.js
+Authorization: Bearer your-token-here
 ```
 
-This is useful for CI/CD pipelines, headless environments, or running the server on a remote machine. The standalone server connects to the same local database, so all your collections and data are available.
+- **Token expiry** — set a TTL (default: never). Generating a new token revokes the old one automatically.
+- **Per-token rate limiting** — default 300 req/min per token. Configurable in the token management panel.
 
-## Tips
+## ~80 Available Tools
 
-- The MCP server only exposes data from your local Rostyman database — nothing is sent to external services
-- Rate limiting is applied in Network mode to prevent abuse
-- Vault secrets are **never** exposed through MCP tools
-- You can monitor all MCP activity in the **MCP Logs** tab (see [MCP Client](MCP-Client) for log details)
+Tools are grouped by module. The full live list is visible in the **Show Tools** dialog (MCP panel → Overview tab → Show Tools).
+
+### Collections & Requests
+- `list_collections`, `get_collection`, `get_request`, `search_requests`
+- `create_collection`, `create_folder`, `create_request`, `update_request`
+- `send_request`, `run_collection`
+
+### Environments & Variables
+- `list_environments`, `get_environment`, `set_active_environment`
+- `get_globals`, `set_global_variable`
+
+### History
+- `get_history`
+
+### Workflows
+- `list_workflows`, `get_workflow`, `run_workflow`, `create_workflow`
+
+### Databases
+- `list_database_connections`, `query_database`, `explain_query`
+
+### Browser Tests
+- `list_browser_tests`, `run_browser_test`, `get_browser_test_runs`
+
+### Scheduler
+- `list_scheduler_jobs`, `run_scheduler_job`
+
+### Mock Server
+- `list_mock_servers`, `get_mock_server`
+
+### Vault
+- `read_vault_secret`, `write_vault_secret`, `delete_vault_secret` (all require a permission prompt)
+
+## Connecting AI Tools
+
+### Claude Desktop
+
+Add to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "Rostyman": {
+      "url": "http://localhost:3100/mcp"
+    }
+  }
+}
+```
+
+Or click **Register with Claude Desktop** in the MCP panel — Rostyman writes the config automatically.
+
+### Other Tools (Cursor, Windsurf, VS Code)
+
+Click **Copy Config** in the MCP panel to get a JSON snippet formatted for the current server (HTTP or HTTPS, correct port). Paste it into your tool's MCP server list.
+
+## TLS / HTTPS
+
+Enable HTTPS for Claude.ai web connectors or whenever tools connect over the network:
+
+1. Install [mkcert](https://github.com/FiloSottile/mkcert)
+2. Go to Settings → Integrations → MCP Server → **Generate with mkcert**
+3. Switch Transport to HTTPS
+
+## Tunnels
+
+To connect a remote AI tool to Rostyman:
+
+```bash
+ngrok http 3100
+# or
+cloudflared tunnel --url http://localhost:3100
+```
+
+Use the generated URL in your tool's MCP config (requires Network mode + token).
+
+## Connected Clients
+
+The MCP panel **Connected Clients** tab lists all AI agents currently connected via SSE:
+
+- Name, IP, and duration since connect
+- **Disconnect** button to force-close a client's stream
+
+## Security Notes
+
+- Requests to private IP ranges (192.168.x.x, 10.x.x.x, 172.16–31.x.x, localhost) are blocked when sent via MCP
+- Database queries from AI agents are restricted to read-only (no INSERT / UPDATE / DELETE / DROP)
+- Vault access always shows a permission prompt — the AI cannot silently read secrets
+- Only web URLs and email links can be opened via MCP — arbitrary shell commands are not possible
+
+## See also
+
+- [AI Assistant](AI-Assistant) — the built-in AI that uses these same tools
+- [Browser Automation](Browser-Automation) — `run_browser_test` tool
+- [Databases](Databases) — `query_database` and `explain_query` tools

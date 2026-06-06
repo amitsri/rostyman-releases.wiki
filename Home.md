@@ -4,7 +4,7 @@
 
 ## Quick Start
 
-1. [Download the latest installer](https://github.com/amitsri/rostyman-releases/releases/latest)
+1. [Download the latest installer](https://github.com/rostymanteam/rostyman/releases/latest)
 2. Install and launch — no sign-up needed
 3. Create a collection and start sending requests
 
@@ -13,15 +13,25 @@
 - [Getting Started](Getting-Started) — Install, first launch, and your first request
 - [Workspace Management](Workspace-Management) — Create, switch, configure, export, and import workspaces
 - [Workspaces](Workspaces) — Reference guide: workspace settings, proxy, tab persistence, and data isolation
-- [Databases](Databases) — Connect to PostgreSQL, MySQL, SQLite, MongoDB, Redis and more; query, browse, and verify data
-- [Visual Workflows](Visual-Workflows) — Build multi-step API automation with retry, assertions, error handling, and run history
 - [Collections & Requests](Collections-and-Requests) — Organize and send API requests
+- [Environments](Environments) — Variable scopes (global / collection / environment), `{{variable}}` resolution, dynamic variables, secrets & vault
+- [Authentication](Authentication) — 14 auth types with request- and collection-level inheritance
+- [Certificates](Certificates) — Client certificates / mTLS, CA certs, and host → certificate mapping
+- [Scripting](Scripting) — Pre-request and test scripts using the `rm.*` API
+- [AI Assistant](AI-Assistant) — Built-in AI with tool-use, AskContext, AI History, and ~80 MCP tools
+- [Visual Workflows](Visual-Workflows) — 11 node types including Browser Test, retry, assertions, Flow Tracer
+- [Databases](Databases) — 8 drivers, ER diagram, schema diff, CRUD generator, AI SQL, MongoDB cards, Redis browser
+- [Browser Automation](Browser-Automation) **(Beta)** — Embedded Chromium test runner: record, replay, assert, export 6 formats
+- [Scheduler](Scheduler) — Schedule requests, collections, workflows, and browser tests on cron or interval
+- [Mock Server](Mock-Server) — Local mock servers with dynamic routes, AI body generation, and request log
+- [MCP Server](MCP-Server) — ~80 tools for AI agents; token management, rate limiting, TLS
+- [Collection Runner](Collection-Runner) — Data-driven collection runs with CSV/JSON iteration, plus `rosty-cli` headless CLI for CI (full auth, proxy, TLS, cookie jar, native `.rostyman` + Postman v2.1 + live DB)
+- [Find & Replace](Find-and-Replace) — Search across every saved request and bulk-replace text with preview, regex, cascading selection, and one-step undo (Ctrl+H)
+- [Cloud Storage](Cloud-Storage) — Share collections via Google Drive or Dropbox
+- [File Sharing](File-Sharing) — LAN file transfer and chat with nearby devices — no cloud required
+- [Screen Capture](Screen-Capture) — Screenshots, screen recording, and WEBM → MP4 conversion
 - [Binary Response Viewer](Binary-Response-Viewer) — Automatic rendering of images, video, audio, PDF, CSV, and SVG responses
 - [Update Manager](Update-Manager) — Automatic background updates, manual checks, and release history
-- [AI Assistant](AI-Assistant) — Built-in AI for generating and explaining requests
-- [Scripting](Scripting) — Pre-request and test scripts using the `rm.*` API
-- [Mock Server](Mock-Server) — Local mock servers with dynamic routes and variables
-- [Cloud Storage](Cloud-Storage) — Share collections via Google Drive or Dropbox
 - [Source Watching](Source-Watching) — Keep collections in sync with local files or URLs
 - [Notifications](Notifications) — In-app notification center and alert types
 - [Data Management](Data-Management) — Backup, restore, reset, and custom data location
@@ -35,6 +45,7 @@
 - [MQTT](MQTT)
 - [GraphQL](GraphQL)
 - [gRPC](gRPC)
+- [SSE](SSE)
 
 ## Protocols
 
@@ -53,70 +64,32 @@
 
 Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI tools interact with your collections:
 
-- **18 tools** for reading, executing, and creating API resources
+- **~80 tools** across read, execute, and write — covering Collections, Requests, Workflows, Databases, Browser, Scheduler, Mock Server, and more
 - Works with Claude Desktop, Claude Code, Cursor, Windsurf, VS Code
 - TLS/HTTPS support via mkcert for secure connections
 - Tunnel support (ngrok, cloudflared) for remote AI agent access
 - Connected clients tracking with disconnect capability
 - Request-level logging with tool call timing
 
-## What's New in beta.16.1
+## What's New in v1.0
 
-**Generate API Collection — Progress Dialog** — generating from your database schema now shows table count → request count stats with a live progress bar, and the sidebar refreshes the moment generation completes.
+**Web Intelligence (Beta) — browser test runner** — record, replay, analyze, and assert against real browser sessions without leaving the app. 23 step types, self-healing selectors, per-step AI repair, visual regression, viewport matrix, Timeline view, Network panel, Console panel, and Cookie & Storage inspector (add + edit in place). _Beta: reliable on simple sites and localhost apps; complex SPAs, OAuth flows, and third-party sites may not record or replay correctly._
 
-**ER Diagram — MiniMap** — drag the bottom-right viewport rectangle to pan, scroll to zoom. Useful for large schemas.
+**Database client** — Rostyman is also a database client. Eight drivers (SQLite, PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, MongoDB, Redis, CockroachDB), ER diagram, EXPLAIN visualizer, schema diff, query history, AI SQL + schema analysis, and a one-click Generate CRUD API Collection from your schema.
 
-**Zoom to Area** — both ER and Workflow now have a Zoom to Area button (crop icon). Click → drag a rectangle → release to zoom into that area. Esc cancels.
+**Cross-module integration** — every module connects to every other. A browser test can check your API and your database. A workflow can run a browser test. The scheduler can run browser tests on a cron. AI agents can trigger browser tests.
 
-**Workflow Tracer** — rows now show real final status (✓/✗/skipped) instead of perpetual spinners after a run completes. Delay rows show "waiting 5000ms…" / "waited 5000ms" so you can tell whether a wait is active.
+**Browser test headless CLI** (`rostyman-test`) — exit code 1 on failure, JUnit XML and JSON output, drop-in for GitHub Actions / Jenkins / GitLab CI.
 
-**Transform Node Wildcards** — path expressions support `[*]`, so `$[*].title` now extracts an array of values (was returning null).
+**Export + import, 6 formats** — Playwright, Cypress, Puppeteer, WebdriverIO, Selenium Python, Selenium JavaScript. Auto-detect on import with a "Recognised N of M" summary.
 
-**Workflow Stop Button** — clicking Stop during a long Delay now interrupts immediately (was doing nothing).
+**AI improvements** — AI History panel, AskContext picker, per-conversation MCP config, AI Console, AI in DB (Explain Query + schema analysis), AI in Scheduler (NL cron), AI in Mock Server (body generation), ~80 MCP tools.
 
-**Feature Guides Reordered** — every guide now follows strict left-to-right, top-to-bottom reading order so spotlight popups stop jumping around the screen.
+**Security** — request protection (blocks private IPs via MCP/runner), DB read-only mode for AI, MCP token expiry + rotation, per-token rate limiting, external link validation, auto-update source verification.
 
-**PNG Export Console Cleanup** — silenced the `SecurityError` flood from cross-origin font embedding during ER/Workflow PNG exports.
+**In-app support** — Submit bug reports and feature requests from a button in the sidebar. Reports go directly to the public issue tracker.
 
-See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.16.1) for details.
-
----
-
-## What's New in beta.16
-
-**Database clients (headline)** — Rostyman is now also a database client. Eight drivers (SQLite, PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, MongoDB, Redis, CockroachDB) with a redesigned connection wizard, schema browser, Monaco-based query editor with schema-aware autocomplete, browse mode with multi-column sort and inline editing, EXPLAIN visualizer, and per-driver brand icons in the sidebar.
-
-**ER Diagram** — visual entity-relationship diagram with auto-detected foreign keys, drag-to-rearrange tables (positions persist across restarts), high-resolution PNG export, true vector PDF export, and shareable layout JSON export/import.
-
-**AI Database Tools** — natural-language query assistant, AI schema analysis, and AI-generated stored procedures / functions / triggers / views.
-
-**Generate CRUD API Collection** — one click in the database panel toolbar creates a full collection of HTTP requests from your schema (List / Get by ID / Create / Update / Delete per table).
-
-**Query History & Saved Queries** — every query auto-saved per connection; save important queries with name, description, tags, and folders.
-
-**MongoDB document cards & Redis key browser** — type-aware native views.
-
-**DB Projects** — three-level hierarchy (Project → Group → Connection), drag-drop between groups, redesigned Assign-to-Group dialog with inline + New Group.
-
-**AI Tool-Use beyond databases** — the AI assistant can now create collections, folders, requests, and full visual workflows directly from chat.
-
-**Convert WEBM Recordings to MP4** — quality / resolution / audio presets, system FFmpeg detection, surfaced FFmpeg errors on failure.
-
-**Universal Ctrl+S Save** — every protocol tab now saves on Ctrl+S.
-
-**Sidebar More popup** — bottom rail consolidated to More · Trash · Settings; Themes / Languages / Git / AI / Plugins / Cookies grouped in a flyout. Theme Manager and Language Manager now reachable from the UI.
-
-**File Sharing — device-global** — devices, groups, and messages follow you across workspace switches.
-
-**Themed in-app dialogs** everywhere; **live font changes** without restart.
-
-**Performance** — renderer bundle 5 MB → 1.6 MB; bulk schema introspection (no more N+1 for PostgreSQL/MySQL/MSSQL); Monaco tab-open lag fixed.
-
-**Security hardening** — git command-injection eliminated, updater host allowlist, scheme allowlist on shell open, MCP CSP headers, analytics secrets redactor.
-
-**Internationalisation** — all 18 languages now in full key parity at 3,529 strings; major translation pass across 17 non-English languages (295–422 strings translated each).
-
-See the [full release notes](https://github.com/amitsri/rostyman-releases/releases/tag/v0.1.0-beta.16) for details.
+**18 languages — fully translated** — all 3,732 keys translated across all 18 languages. Every button, label, error message, and tooltip in all locales.
 
 ---
 
@@ -133,6 +106,6 @@ See [Cloud Storage](Cloud-Storage) for details.
 
 ## Support
 
-- [Report a Bug](https://github.com/amitsri/rostyman-releases/issues)
-- [Release Notes](https://github.com/amitsri/rostyman-releases/releases)
+- [Report a Bug](https://github.com/rostymanteam/rostyman/issues)
+- [Release Notes](https://github.com/rostymanteam/rostyman/releases)
 - [Documentation Site](https://rostyman.com)

@@ -1,56 +1,81 @@
-# gRPC Support
+# gRPC
 
-Build and execute gRPC requests with full streaming support.
+Rostyman includes a gRPC client supporting Unary, Server-Streaming, Client-Streaming, and Bidirectional-Streaming calls.
 
-## Creating a gRPC Request
+## Opening a gRPC Tab
 
-1. Click **+** (New Request) and select **gRPC**
-2. Enter the server URL: `grpc://host:port`
-3. Upload or paste your `.proto` file
-4. Select a service and method from the dropdowns
+1. Click **+** to open a new tab
+2. Select **gRPC** from the protocol picker
 
-## Streaming Modes
+## Setting Up the Endpoint
 
-| Mode | Description |
-|------|-------------|
-| **Unary** | Single request, single response |
-| **Server Streaming** | Single request, stream of responses |
-| **Client Streaming** | Stream of requests, single response |
-| **Bidirectional** | Stream of requests and responses simultaneously |
+Enter the gRPC server address (e.g., `grpc://localhost:50051` or `grpcs://api.example.com`).
 
-## Tabs
+- Use `grpc://` for plaintext (insecure) connections
+- Use `grpcs://` for TLS connections
 
-| Tab | Description |
-|-----|-------------|
-| **Message** | JSON editor (Monaco) for the request body |
-| **Metadata** | Key-value pairs (gRPC headers) |
-| **Auth** | Authentication configuration (Bearer, Basic, API Key, OAuth) |
-| **Scripts** | Pre-request and post-response scripts |
-| **TLS** | Certificate configuration (CA, cert, key paths) |
-| **Settings** | Advanced options |
-| **Response** | Live output and streaming log |
+## Importing Proto Files
 
-## Message Log
+gRPC requires a `.proto` file to know the service definition.
 
-For streaming calls, the message log shows:
-- **→ Sent** messages
-- **← Received** messages
-- **ℹ System** events (connected, disconnected, errors)
+1. Click **Import Proto**
+2. Pick a `.proto` file from disk
 
-Each message includes a millisecond-precision timestamp and is collapsible. Use the copy button to copy individual messages.
+Rostyman parses the proto file and populates:
 
-## Status Indicator
+- **Service** dropdown — all service definitions in the file
+- **Method** dropdown — all RPC methods in the selected service
+- **Request editor** — pre-filled with the request message structure
 
-The status dot changes color during execution:
+Proto imports are saved per connection and restored when you reopen the tab.
 
-| Color | State |
-|-------|-------|
-| Gray | Idle |
-| Yellow | Calling |
-| Blue | Streaming |
-| Red | Error |
-| Green | Done |
+## Request Editor
 
-## Keyboard Shortcuts
+The request editor shows the request message as editable JSON. Fields are pre-filled with default values (0, empty string, false) based on the proto schema.
 
-- `Ctrl+S` — Save request
+Variables (`{{envVar}}`) are resolved from the active environment at call time.
+
+## Calling Methods
+
+### Unary
+
+Fill in the request and click **Send**. The response appears immediately in the response panel.
+
+### Server Streaming
+
+Click **Send**. Messages arrive in the response panel as they are streamed from the server. Click **Cancel** to end the stream.
+
+### Client Streaming
+
+Click **Start Stream**, then send multiple messages with the **Send** button. Click **Finish** to signal the end of the client stream. The server response appears after Finish.
+
+### Bidirectional Streaming
+
+Click **Start Stream** to open a two-way channel. Messages you send appear in the log alongside messages received from the server. Click **Finish** to close the client-side stream.
+
+## Metadata (Headers)
+
+Add gRPC metadata (equivalent to HTTP headers) in the **Metadata** tab:
+
+```
+authorization: Bearer {{apiKey}}
+x-request-id: {{$uuid}}
+```
+
+Metadata supports `{{variables}}` and the same built-in variables (`$uuid`, `$timestamp`) as HTTP requests.
+
+## Authentication
+
+- **Bearer token** — add `authorization: Bearer <token>` in Metadata
+- **TLS client certificates** — configure in Settings → Certificates
+
+## Response Panel
+
+- **Message** — response payload as formatted JSON
+- **Metadata** — trailing metadata from the server
+- **Status** — gRPC status code and message
+- **Timing** — call duration
+
+## Saving
+
+Press **Ctrl+S** to save the gRPC call to your collection. Method, proto reference, request body, and metadata are all saved.

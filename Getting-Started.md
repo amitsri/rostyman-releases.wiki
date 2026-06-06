@@ -2,7 +2,7 @@
 
 ## Installation
 
-Download the latest release for your platform from the [Releases page](https://github.com/amitsri/rostyman-releases/releases/latest). No account or sign-up required.
+Download the latest release for your platform from the [Releases page](https://github.com/rostymanteam/rostyman/releases/latest). No account or sign-up required.
 
 ### Windows
 1. Download `Rostyman-Setup-x.x.x.exe`
@@ -18,9 +18,18 @@ Download the latest release for your platform from the [Releases page](https://g
 4. Now open Rostyman from Applications normally
 
 ### Linux
+
+**AppImage**
 1. Download `Rostyman-x.x.x.AppImage`
 2. Make it executable: `chmod +x Rostyman-x.x.x.AppImage`
 3. Run it: `./Rostyman-x.x.x.AppImage`
+
+**Debian / Ubuntu (.deb)**
+1. Download `rostyman_x.x.x_amd64.deb`
+2. Install it: `sudo dpkg -i rostyman_x.x.x_amd64.deb` (or `sudo apt install ./rostyman_x.x.x_amd64.deb`)
+3. Launch from your app menu or run `rostyman`
+
+> With `apt install`, a note like `N: Download is performed unsandboxed as root … (13: Permission denied)` is **harmless** — apt's sandbox user can't read your Downloads folder, but the package still installs. Install from a shared path (e.g. `/tmp`) to avoid it.
 
 ## First Launch
 
@@ -73,11 +82,17 @@ Screenshots are saved to `~/Pictures/Rostyman`, videos to `~/Videos/Rostyman`.
 
 ## SSE (Server-Sent Events)
 
+Two ways — see the [SSE page](SSE) for full detail:
+
+**Dedicated SSE request** (best for long-lived streams)
+1. New Request → **SSE** (or the `+` tab menu / collection right-click)
+2. Pick **GET** or **POST**, enter the URL, click **Connect**
+3. Events stream live; click **Disconnect** to stop. Save with **Ctrl+S**.
+
+**Auto-detect on any HTTP request** (best for quick checks)
 1. Set the `Accept` header to `text/event-stream` or add `"stream": true` to the JSON body
-2. Click **Send** — Rostyman auto-detects SSE and switches to streaming mode
-3. Events appear in real-time in the event log with colored badges
-4. Supports both GET and POST methods with request body
-5. Search, expand/collapse events, and toggle JSON/Text view
+2. Click **Send** — Rostyman detects the `text/event-stream` response and switches to the live event log
+3. Events appear in real-time with colored badges; search, expand/collapse, and toggle JSON/Text view
 
 ## System Tray
 

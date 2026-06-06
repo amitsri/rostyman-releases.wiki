@@ -1,6 +1,6 @@
 # Scripting
 
-Rostyman supports pre-request and post-response scripts using JavaScript. Scripts use the `rm.*` API (similar to the scripting API in other API clients).
+Rostyman supports pre-request and post-response scripts using JavaScript. Scripts use the `rm.*` API, and Postman-compatible `pm.*` aliases are also available (`pm.test`, `pm.response.headers.get()`, `pm.environment`/`pm.globals`/`pm.variables` with `.has()`, `pm.request`, `pm.info`) — so scripts written for Postman run unchanged. The same script engine runs in both the desktop app and the `rosty-cli` command-line runner.
 
 ## Script Types
 

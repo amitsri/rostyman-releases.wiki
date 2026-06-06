@@ -1,50 +1,82 @@
-# GraphQL Support
+# GraphQL
 
-Write and execute GraphQL queries, mutations, and subscriptions with schema introspection.
+Rostyman includes a full-featured GraphQL client with schema introspection, query editor, and variables.
 
-## Creating a GraphQL Request
+## Opening a GraphQL Tab
 
-1. Click **+** (New Request) and select **GraphQL**
-2. Enter the endpoint URL
-3. Write your query in the Monaco editor
+1. Click **+** to open a new tab
+2. Select **GraphQL** from the protocol picker
 
-## Tabs
+Or add a new request to a collection and change the protocol to **GraphQL**.
 
-| Tab | Description |
-|-----|-------------|
-| **Query** | GraphQL query/mutation editor with syntax highlighting |
-| **Variables** | JSON editor for query variables |
-| **Schema** | Introspection-based schema explorer |
-| **Subscription** | WebSocket-based real-time subscriptions |
+## Setting Up the Endpoint
 
-## Schema Explorer
+Enter the GraphQL endpoint URL (e.g., `https://api.example.com/graphql`).
 
-Click **Schema** to introspect the endpoint and browse its type system:
+Add any required headers (authentication, content-type) in the **Headers** tab.
 
-- **Root types** — Query, Mutation, Subscription
-- **Expandable tree** — drill into types, fields, and arguments
-- **Color-coded types:**
-  - Blue — Object types
-  - Green — Enums
-  - Yellow — Scalars
-  - Orange — Input objects
+## Schema Introspection
+
+Click **Fetch Schema** (or the refresh icon) to introspect the endpoint. Rostyman:
+
+- Loads the full type system
+- Powers autocomplete in the query editor
+- Displays the schema explorer in the right panel
+
+The schema is cached per endpoint and refreshed on demand.
+
+## Query Editor
+
+Write your query in the Monaco editor with:
+
+- **Autocomplete** — field names, argument names, and types from the live schema
+- **Inline documentation** — hover over a field to see its description and type
+- **Syntax highlighting** — queries, mutations, and subscriptions
+- **Error highlighting** — invalid fields and type mismatches shown inline
+
+Press **Ctrl+Enter** or click **Run** to execute.
+
+## Variables
+
+Click the **Variables** tab to add JSON variables referenced in your query:
+
+```graphql
+query GetUser($id: ID!) {
+  user(id: $id) {
+    name
+    email
+  }
+}
+```
+
+```json
+{ "id": "123" }
+```
+
+Variables support `{{envVariable}}` tokens — resolved from the active environment at send time.
 
 ## Subscriptions
 
-GraphQL subscriptions use the `graphql-transport-ws` WebSocket protocol:
-- Real-time message log for incoming data
-- Connection status indicator
-- Automatic reconnection
+For GraphQL subscriptions over WebSocket (`ws://` or `wss://`):
 
-## Editor Features
+1. Write a subscription query
+2. Click **Subscribe**
+3. Messages arrive in the response panel as they are published
+4. Click **Unsubscribe** to end the stream
 
-- Full Monaco editor with GraphQL syntax highlighting
-- Autocomplete (`Ctrl+Space`)
-- Format query (`Shift+Alt+F`)
-- Operation name selector when multiple operations exist in the query
+## Response Panel
 
-## Keyboard Shortcuts
+The response shows:
 
-- `Ctrl+Space` — Autocomplete
-- `Shift+Alt+F` — Format/beautify query
-- `Ctrl+S` — Save request
+- **Data** — the `data` field rendered as formatted JSON
+- **Errors** — any errors from the `errors` array
+- **Extensions** — performance hints (timing, tracing) if the server returns them
+- **Raw** — the full JSON response
+
+## Auth
+
+GraphQL requests use the same auth system as HTTP requests — set Bearer, API key, Basic, or OAuth2 in the **Auth** tab. Auth set at the collection or folder level is inherited.
+
+## Saving
+
+Press **Ctrl+S** to save the query and variables to your collection.

@@ -108,6 +108,15 @@ Type a plain-English description and press Enter to generate SQL. The assistant 
 - Export: CSV, JSON, SQL INSERTs, Markdown table
 - EXPLAIN tab for query execution plans (PostgreSQL, MySQL, SQLite)
 
+### EXPLAIN Visualizer
+
+The EXPLAIN tab renders query execution plans visually:
+
+- **PostgreSQL** — tree of plan nodes with cost badges, estimated vs actual rows
+- **MySQL** — color-coded table with access-type highlighting
+- **SQLite** — query plan tree
+- **Other drivers** — keyword-highlighted plain-text fallback
+
 ### Browse Tab
 
 Paginated table data with column filter, multi-column sort, and inline cell editing. Changes queue in a preview bar until **Commit changes** or **Discard**. Requires a primary key for editing.
@@ -117,6 +126,83 @@ Three icons in the far-right of the browse toolbar expose the generated SQL: **E
 ### Import Data
 
 Right-click table → **Import data…** → drag a `.csv` or `.json` file. Rostyman matches columns by header name and runs bulk INSERTs.
+
+### MongoDB Document Cards
+
+MongoDB collections display documents as typed cards rather than raw rows. Each card shows field names and values with type badges (string, number, boolean, ObjectId, Date, Array, Object). Click a card to open the full document in a JSON editor.
+
+### Redis Key Browser
+
+Redis connections open to a key browser with type-aware views:
+
+- **String** — plain value display with TTL
+- **List** — paginated list of elements
+- **Hash** — field/value table
+- **Set / Sorted Set** — member list with scores (sorted set)
+
+Click a key to view and edit its value. Delete keys with the trash icon.
+
+---
+
+## AI Database Tools
+
+### AI Query Assistant
+
+Type a plain-English description in the query editor header and press Enter to generate SQL. The assistant uses your live schema for context and inserts the query into the editor without running it automatically.
+
+### Explain Query
+
+Click **Explain** next to any SQL query to get a plain-English walkthrough of what the query does — joins, filters, aggregations — useful for onboarding or reviewing unfamiliar code.
+
+### Schema Analysis
+
+Click **Analyse Schema** in the database toolbar. The AI reviews your tables, indexes, foreign keys, and column names, then provides:
+
+- Missing index suggestions
+- Naming convention observations
+- Relationship coverage notes
+
+### Stored Procedures, Functions, Triggers, Views
+
+Click **Generate** → pick the object type. Describe the logic in English and the AI writes the DDL. Output appears in a dialog — review and copy to your query editor.
+
+---
+
+## ER Diagram
+
+Open the **ER** tab in any database connection to see a visual entity-relationship diagram:
+
+- Tables are displayed as cards with column names, data types, and key indicators
+- Foreign key relationships are auto-detected from your schema
+- Drag tables to rearrange; positions persist across restarts
+- **MiniMap** — bottom-right overview; drag to pan
+- **Zoom to Area** — click the crop icon → drag a rectangle to zoom into a section
+- **Fullscreen** — expand to fill the window
+- Export as **PNG** (high-resolution) or **PDF** (true vector — all text and lines remain sharp)
+- Import/export the layout JSON to share arrangement with teammates
+
+---
+
+## Schema Diff
+
+Open via **Schema → Diff** in the database toolbar. Compare your current schema against a saved snapshot or another connection:
+
+- Shows added, removed, and modified tables, columns, and indexes
+- **Generate Migration SQL** — click to produce the `ALTER TABLE` / `CREATE INDEX` statements needed to bring one schema in line with the other
+
+---
+
+## Generate CRUD API Collection
+
+Click **Generate API Collection** in the database toolbar. Rostyman reads your schema and creates a complete Rostyman collection with:
+
+- `GET /tablename` — list with pagination
+- `GET /tablename/:id` — fetch by primary key
+- `POST /tablename` — create a row
+- `PUT /tablename/:id` — update a row
+- `DELETE /tablename/:id` — delete a row
+
+One request per table/endpoint. The collection appears in the sidebar immediately.
 
 ---
 

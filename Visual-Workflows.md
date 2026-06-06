@@ -10,6 +10,8 @@ The workflow editor lets you build multi-step API automation as a visual graph. 
 
 ## Node Types
 
+11 node types in total:
+
 | Node | What it does |
 |------|-------------|
 | **Start** | Entry point — every workflow needs one |
@@ -22,6 +24,7 @@ The workflow editor lets you build multi-step API automation as a visual graph. 
 | **Set Variable** | Writes a value to an environment or global variable |
 | **Comment** | Sticky note for documenting the workflow — does not execute |
 | **Sub-Workflow** | Calls another saved workflow as a single step |
+| **Browser Test** | Runs a saved browser test inline; stores `{ status, durationMs, passed, failed, total, firstFailure }` in a variable |
 
 ## Retry Logic
 
@@ -47,6 +50,25 @@ $error.status    — HTTP status code
 $error.nodeId    — which node failed
 ```
 
+## Flow Tracer
+
+While a workflow runs (or after it completes), the **Flow Tracer** panel on the right shows every node that executed with:
+
+- Final status — ✓ passed, ✗ failed, or skipped
+- Duration per step
+- Delay rows show "waiting 5000ms…" / "waited 5000ms" so you can tell whether a wait is still active
+- Click any row to see the full input/output for that step
+
+## Canvas Controls
+
+| Control | How |
+|---------|-----|
+| **Auto-Layout** | Click the layout icon to automatically arrange nodes |
+| **MiniMap** | Toggle the MiniMap overlay (bottom-right) — drag the viewport rectangle to pan |
+| **Zoom to Area** | Click the crop icon → drag a rectangle → release to zoom into that area. Esc cancels. |
+| **Fullscreen** | Expand the workflow canvas to fill the window |
+| **Undo / Redo** | Ctrl+Z / Ctrl+Y |
+
 ## Run History
 
 Every execution is saved automatically. Open the **History** tab in the palette to replay any past run — full trace, timings, and variable values.
@@ -67,6 +89,10 @@ When creating a new workflow, choose a template:
 
 - Export any workflow as a `.rostyman-workflow` file to share or back up
 - Import from file — nodes, edges, and all config are restored
+
+## AI Tool-Use
+
+The AI assistant can create full workflows from chat. Describe the automation you want and the AI builds the node graph and wires the edges. Open via the AI panel (Ctrl+Alt+P).
 
 ## Keyboard Shortcuts
 

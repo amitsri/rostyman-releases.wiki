@@ -1,77 +1,76 @@
 # Scheduler
 
-Run requests or collections automatically on a schedule — fully local, no cloud, no limits.
+The Scheduler lets you run requests, collections, workflows, and browser tests automatically on a recurring schedule — cron or fixed interval — without leaving the app.
 
 ## Opening the Scheduler
 
-Click the **Scheduler** (clock icon) in the left sidebar.
+Click the **Scheduler** icon (clock) in the sidebar.
 
-## Creating a Scheduled Job
+## Creating a Job
 
-1. Click **New Job**
-2. **Select target** — use the searchable tree picker to choose a request, folder, or collection
-3. **Select environment** — choose which environment's variables to use (or use the collection's active environment)
-4. **Set frequency** — use a preset or write a custom cron expression
-5. **Choose timezone** — 30+ timezones available (UTC, US, EU, Asia, APAC, Africa)
-6. **Configure options** — max retries (0–5), timeout (default: 30s)
-7. Click **Save**
+1. Click **+ New Job**
+2. Give it a name
+3. Pick a **Target Type** and select the target item
+4. Set the trigger — cron expression or fixed interval
+5. Optionally pick an environment for variable resolution
+6. Click **Save**
 
-## Frequency Presets
+## Target Types
 
-| Preset | Cron |
-|--------|------|
-| Every 1 minute | `* * * * *` |
-| Every 5 minutes | `*/5 * * * *` |
-| Every 15 minutes | `*/15 * * * *` |
-| Every 30 minutes | `*/30 * * * *` |
-| Every hour | `0 * * * *` |
-| Every 6 hours | `0 */6 * * *` |
-| Every 12 hours | `0 */12 * * *` |
-| Daily | `0 0 * * *` |
-| Weekly | `0 0 * * 0` |
+| Target Type | Description |
+|-------------|-------------|
+| **Request** | Runs a single saved HTTP request |
+| **Collection** | Runs all requests in a collection |
+| **Workflow** | Executes a saved visual workflow |
+| **Browser Test** | Runs a saved Web Intelligence browser test |
 
-Or enter any valid cron expression for custom schedules.
+## Trigger Types
 
-## Managing Jobs
+### Fixed Interval
 
-The job list shows:
-- **Enable/disable toggle** — pause a job without deleting it
-- **Name** — job label
-- **Target** — request method + name
-- **Schedule** — human-readable frequency
-- **Last run** — status and timestamp
+Repeat every N minutes, hours, or days:
 
-### Status Indicators
+```
+Every 30 minutes
+Every 2 hours
+Every 1 day
+```
 
-| Status | Color | Meaning |
-|--------|-------|---------|
-| Never run | Gray | Job hasn't executed yet |
-| Success | Green | Last run passed |
-| Failed | Red | Last run had errors |
-| Running | Yellow | Currently executing |
-| Timeout | Orange | Execution exceeded timeout |
+### Cron Expression
 
-## Variable Resolution
+Full 5-field cron syntax:
 
-The scheduler resolves `{{variables}}` in URLs, headers, params, and body before execution. Variables are resolved in priority order:
+```
+*/15 * * * *        every 15 minutes
+0 9 * * 1-5         weekdays at 9am
+0 0 * * *           daily at midnight
+```
 
-1. **Environment variables** (from the job's selected environment, or the collection's active environment)
-2. **Collection variables**
-3. **Global variables**
+Click **AI Cron Helper** to describe the schedule in plain English and have the AI write the expression for you.
 
-If a variable cannot be resolved, the job fails with a clear error message showing which variable is missing.
+## Run History
 
-## Console Integration
+Every job run is logged:
 
-All scheduler runs appear in the **Console** panel (bottom of the app) under the **Scheduler** tab. Each entry shows:
-- Method, resolved URL, status code, response time
-- Job name badge
-- Full request/response headers and body (expandable)
+- Status (passed / failed / error)
+- Start time and duration
+- Response or test result summary
 
-## How It Works
+Click any run in the history list to see the full output. Failed runs include the error message and (for browser tests) a screenshot.
 
-- Uses `node-cron` running locally in the Electron main process
-- Executes requests with full variable resolution
-- HTTP responses with status >= 400 are marked as failures
-- No external server or infrastructure needed
-- Jobs persist across app restarts
+## Notifications
+
+Enable **Notify on failure** on any job to receive a desktop notification when the job fails. You can also configure a **Slack webhook URL** on the job to post a summary message to a Slack channel on every run, or only on failure.
+
+## Enabling / Disabling
+
+Toggle the **Active** switch on any job to pause or resume it without deleting. Disabled jobs are grayed out in the sidebar but their history is preserved.
+
+## Timezone
+
+Jobs run in your system timezone. The next run time is displayed in your local timezone in the job row.
+
+## See also
+
+- [Browser Automation](Browser-Automation) — create browser tests to schedule
+- [Visual Workflows](Visual-Workflows) — create workflows to schedule
