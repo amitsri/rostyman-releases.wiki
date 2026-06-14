@@ -6,6 +6,7 @@
 
 **Requests**
 - [Collections & Requests](Collections-and-Requests)
+- [Create Request from Code](Create-Request-from-Code)
 - [Environments & Variables](Environments-and-Variables)
 - [Authentication](Authentication)
 - [Scripting](Scripting)

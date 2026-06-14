@@ -14,6 +14,7 @@
 - [Workspace Management](Workspace-Management) — Create, switch, configure, export, and import workspaces
 - [Workspaces](Workspaces) — Reference guide: workspace settings, proxy, tab persistence, and data isolation
 - [Collections & Requests](Collections-and-Requests) — Organize and send API requests
+- [Create Request from Code](Create-Request-from-Code) — Paste a cURL / C# / Python / JS snippet (17 languages) and turn it into a request — offline, no AI
 - [Environments](Environments) — Variable scopes (global / collection / environment), `{{variable}}` resolution, dynamic variables, secrets & vault
 - [Authentication](Authentication) — 14 auth types with request- and collection-level inheritance
 - [Certificates](Certificates) — Client certificates / mTLS, CA certs, and host → certificate mapping
