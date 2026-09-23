@@ -37,6 +37,7 @@
 - [Notifications](Notifications)
 
 **Tools**
+- [Specifications](Specifications)
 - [AI Assistant](AI-Assistant)
 - [Binary Response Viewer](Binary-Response-Viewer)
 - [Language Manager](Language-Manager)

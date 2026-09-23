@@ -28,6 +28,14 @@ The Updates tab shows:
 - Download button to manually download a version
 - Release notes for each version
 
+### Architecture badge
+
+The Updates tab shows which build you are running — **x64** or **ARM64** — so you can confirm you have the right installer for your machine.
+
+### Include pre-release versions
+
+Turn on **Include pre-release versions** in the Updates tab to be offered release candidates as soon as they are available. Leave it off to stay on regular releases.
+
 ## Release History
 
 The last 5 releases are shown by default. Click **Show More** to see older releases.

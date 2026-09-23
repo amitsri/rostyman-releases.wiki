@@ -27,12 +27,13 @@
 - [Mock Server](Mock-Server) — Local mock servers with dynamic routes, AI body generation, and request log
 - [MCP Server](MCP-Server) — ~80 tools for AI agents; token management, rate limiting, TLS
 - [Collection Runner](Collection-Runner) — Data-driven collection runs with CSV/JSON iteration, plus `rosty-cli` headless CLI for CI (full auth, proxy, TLS, cookie jar, native `.rostyman` + Postman v2.1 + live DB)
+- [Specifications](Specifications) — Edit your common files and manage your project documents (Markdown, JSON, YAML, CSV, SQL, config) as real files, with Pretty/Compact, Markdown preview and opt-in file associations
 - [Find & Replace](Find-and-Replace) — Search across every saved request and bulk-replace text with preview, regex, cascading selection, and one-step undo (Ctrl+H)
 - [Cloud Storage](Cloud-Storage) — Share collections via Google Drive or Dropbox
 - [File Sharing](File-Sharing) — LAN file transfer and chat with nearby devices — no cloud required
-- [Screen Capture](Screen-Capture) — Screenshots, screen recording, and WEBM → MP4 conversion
+- [Screen Capture](Screen-Capture) — Screenshots, screenshot annotation, screen recording, and WEBM → MP4 conversion
 - [Binary Response Viewer](Binary-Response-Viewer) — Automatic rendering of images, video, audio, PDF, CSV, and SVG responses
-- [Update Manager](Update-Manager) — Automatic background updates, manual checks, and release history
+- [Update Manager](Update-Manager) — Automatic background updates, manual checks, architecture badge, pre-release opt-in, and release history
 - [Source Watching](Source-Watching) — Keep collections in sync with local files or URLs
 - [Notifications](Notifications) — In-app notification center and alert types
 - [Data Management](Data-Management) — Backup, restore, reset, and custom data location
@@ -73,6 +74,16 @@ Rostyman includes a built-in MCP (Model Context Protocol) server that lets AI to
 - Request-level logging with tool call timing
 
 ## What's New in v1.0
+
+**Latest release candidate: v1.0.0-rc.6**
+
+**Specifications** — a new sidebar section to edit your common files and manage your project documents: notes, specs, README, JSON/YAML/env config, CSV, SQL and snippets, kept as real files in `Documents/Rostyman/Specifications/`. Pretty / Compact formatting, Markdown Edit / Split / Preview with sticky headings, explicit Save only, and opt-in OS file associations (double-click opens the file even when Rostyman isn't running; uninstall restores your previous defaults). See [Specifications](Specifications).
+
+**Screenshot annotation** — pen, highlighter, arrow, shapes, text, eraser and crop with undo/redo, right in the image viewer. Region capture is also much faster. See [Screen Capture](Screen-Capture#annotate-screenshots).
+
+**Help shape Rostyman** — an occasional, optional feedback card asks what you'd like us to build next. It never asks about pricing; open it any time from **More → Shape Rostyman**.
+
+**Updates** — the Updates tab shows whether you're on the x64 or ARM64 build, plus an **Include pre-release versions** toggle. First-launch prompts now appear one at a time, `.rostyman` imports select the default environment, and Sync from source is more reliable.
 
 **Web Intelligence (Beta) — browser test runner** — record, replay, analyze, and assert against real browser sessions without leaving the app. 23 step types, self-healing selectors, per-step AI repair, visual regression, viewport matrix, Timeline view, Network panel, Console panel, and Cookie & Storage inspector (add + edit in place). _Beta: reliable on simple sites and localhost apps; complex SPAs, OAuth flows, and third-party sites may not record or replay correctly._
 

@@ -32,6 +32,22 @@ After capture, the screenshot is saved to the default screenshots folder and a n
 
 Recordings are saved as `.webm` files.
 
+## Annotate Screenshots
+
+Open any screenshot from the Media sidebar and click the **pen** icon in the image viewer.
+
+| Tool | What it does |
+|------|--------------|
+| **Pen** / **Highlighter** | Freehand ink; the highlighter is translucent |
+| **Arrow**, **Rectangle**, **Ellipse** | Drag to draw |
+| **Text** | Click to type; choose font, size and bold. Click to select, drag to move, double-click to edit, **Delete** removes it. Drag the corner handle to set a wrap width |
+| **Eraser** | Removes whole strokes you touch |
+| **Crop** | Drag the area to keep |
+
+Undo / redo work for every step. When you're done: **Copy** to the clipboard, **Save as copy**, or **Overwrite** the original.
+
+Region capture is also faster — the selection overlay appears almost instantly, even on 4K and multi-monitor setups.
+
 ## Convert to MP4
 
 If [FFmpeg](https://ffmpeg.org) is installed on your system, a **Convert to MP4** button appears in the recording result notification and in the Sent Files list:
